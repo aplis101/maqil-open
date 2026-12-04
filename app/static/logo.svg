@@ -1,0 +1,5 @@
+<svg role="img" aria-label="Maqil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="none" stroke-width="6" stroke-linecap="round">
+<path stroke="#2563EB" d="M24.4 16.8A17 17 0 0 1 39.6 16.8"/><path stroke="#171717" d="M47.2 24.4A17 17 0 0 1 47.2 39.6"/>
+<path stroke="#171717" d="M39.6 47.2A17 17 0 0 1 24.4 47.2"/><path stroke="#171717" d="M16.8 39.6A17 17 0 0 1 16.8 24.4"/></g>
+<circle cx="32" cy="6" r="5" fill="#2563EB"/><circle cx="58" cy="32" r="5" fill="#171717"/><circle cx="32" cy="58" r="5" fill="#171717"/><circle cx="6" cy="32" r="5" fill="#171717"/>
+<path fill="#F59E0B" d="M32 21C33.3 28.2 35.8 30.7 43 32C35.8 33.3 33.3 35.8 32 43C30.7 35.8 28.2 33.3 21 32C28.2 30.7 30.7 28.2 32 21Z"/></svg>

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.vercel
+
+.vercel
+.env*
+tests/*.png

@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<title>مقيل — من كلام المقيل إلى خطة</title>
+<meta name="description" content="قل فكرتك بصوتك ولهجتك، وخذ نقداً صادقاً ونقاشاً ردّاً بردّ وخطة تبدأ بها اليوم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script>try{const t=localStorage.getItem("maqil.theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#eef3f1;--bg2:#e4ece8;--card:#ffffff;--soft:#f3f7f5;--well:#e9f0ec;--ink:#13201a;--muted:#5d6d65;--accent:#0b8a62;--accent2:#0ea5a0;--accent-ink:#fff;--accent-soft:#d9f2e7;--warm:#b45f14;--warm-soft:#fcefe0;--line:#d5e0da;--line2:#bfcfc6;--bad:#bb3e27;--bad-soft:#fdeae5;--good:#0b8a62;--glow:#0ea5a02e;--shadow:0 1px 2px #0000000d,0 8px 24px #13201a14;--lift:0 2px 0 #0b8a6233,0 8px 20px #0b8a6230}
+:root[data-theme=dark]{--bg:#0a100e;--bg2:#0d1613;--card:#121b18;--soft:#16211d;--well:#0e1714;--ink:#e6f0eb;--muted:#8ea198;--accent:#34d399;--accent2:#2dd4bf;--accent-ink:#04170f;--accent-soft:#113126;--warm:#f2a95c;--warm-soft:#2d2317;--line:#21302a;--line2:#2f443b;--bad:#f5876f;--bad-soft:#33201b;--good:#34d399;--glow:#34d39926;--shadow:0 0 0 1px #ffffff06,0 12px 32px #0007;--lift:0 2px 0 #34d39944,0 8px 22px #34d39922}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a100e;--bg2:#0d1613;--card:#121b18;--soft:#16211d;--well:#0e1714;--ink:#e6f0eb;--muted:#8ea198;--accent:#34d399;--accent2:#2dd4bf;--accent-ink:#04170f;--accent-soft:#113126;--warm:#f2a95c;--warm-soft:#2d2317;--line:#21302a;--line2:#2f443b;--bad:#f5876f;--bad-soft:#33201b;--good:#34d399;--glow:#34d39926;--shadow:0 0 0 1px #ffffff06,0 12px 32px #0007;--lift:0 2px 0 #34d39944,0 8px 22px #34d39922}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75;font-size:16px;background:radial-gradient(1000px 460px at 80% -12%,var(--glow),transparent 70%),linear-gradient(var(--bg),var(--bg2));background-attachment:fixed;min-height:100vh}
+a{color:var(--accent)}
+.hidden{display:none!important}
+/* ===== الهيكل: شريط علوي ثابت + سجل جانبي ثابت + محتوى ===== */
+header{position:sticky;top:0;z-index:40;height:60px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px #0000000d}
+header .in{height:100%;display:flex;align-items:center;gap:10px;padding:0 14px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;margin-inline-end:auto;min-width:0}
+.logo{flex:none;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:18px}
+h1{margin:0;font-size:18px;line-height:1.1}.tag{color:var(--muted);margin:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quota{font-size:12px;color:var(--muted);background:var(--well);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.quota b{color:var(--ink)}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 60px)}
+aside{position:sticky;top:60px;height:calc(100vh - 60px);background:var(--card);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;z-index:35}
+aside .top{padding:14px;border-bottom:1px solid var(--line)}
+aside .list{flex:1;overflow:auto;padding:10px}
+aside .bottom{padding:12px 14px;border-top:1px solid var(--line);font-size:13px}
+.hist{display:block;width:100%;text-align:start;border:1px solid transparent;background:transparent;border-radius:12px;padding:9px 11px;margin-bottom:4px;cursor:pointer;color:var(--ink);font:inherit}
+.hist:hover{background:var(--soft);border-color:var(--line)}
+.hist.on{background:var(--accent-soft);border-color:var(--accent)}
+.hist b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist small{color:var(--muted);font-size:12px}
+.hist .pct{float:inline-end;margin-inline-start:8px;font-weight:700;color:var(--accent);font-size:13px}
+.overlay{display:none}
+main{padding:20px 20px 100px;min-width:0}
+.page{max-width:1080px;margin:auto}
+/* ===== الأزرار: كل ما يُضغط له حدّ وظل وحركة ===== */
+button,select{font:inherit;color:var(--ink)}
+.btn,select{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;border:1px solid var(--line2);padding:9px 15px;background:var(--card);cursor:pointer;box-shadow:0 1px 0 var(--line2);transition:transform .12s,box-shadow .12s,border-color .12s,background .12s;white-space:nowrap}
+.btn:hover,select:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 3px 0 var(--line2)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn:focus-visible,select:focus-visible,.hist:focus-visible,.chip:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);border-color:transparent;font-weight:700;box-shadow:var(--lift)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.icon{width:38px;height:38px;padding:0;font-size:16px}
+.btn.big{width:100%;padding:13px;font-size:17px}
+.btn.rec{background:var(--warm-soft);color:var(--warm);border-color:#b45f1444}
+.btn.rec.on{background:var(--warm);color:#fff;animation:pulse 1s infinite}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.busy{opacity:1;cursor:wait;animation:pulse 1.6s ease-in-out infinite}
+.btn.busy::before{content:"";width:.9em;height:.9em;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+/* غير المتاح بعد: حدّ متقطع وباهت، لا يتحرك */
+.btn.soon{border-style:dashed;background:transparent;color:var(--muted);box-shadow:none;cursor:not-allowed;opacity:.85}
+.btn.soon:hover{transform:none;border-color:var(--line2)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{filter:brightness(1.18)}}
+.chip{display:inline-flex;align-items:center;font-size:13px;border-radius:999px;padding:6px 12px;background:var(--card);border:1px solid var(--line2);color:var(--ink);cursor:pointer;text-align:start;line-height:1.5;box-shadow:0 1px 0 var(--line2);transition:transform .12s,border-color .12s;font:inherit;font-size:13px}
+.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.badge{font-size:11px;font-weight:700;background:var(--warm-soft);color:var(--warm);border-radius:20px;padding:1px 8px;white-space:nowrap}
+/* ===== البطاقات والمعلومات (لا تُضغط: بلا ظل زر وبلا حركة) ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px;line-height:1.4}
+.sub{color:var(--muted);margin:-4px 0 12px;font-size:14px}
+textarea,input[type=text],input[type=password],input:not([type]){width:100%;font:inherit;border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;background:var(--well);color:inherit;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:130px;resize:vertical;display:block}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.status{color:var(--muted);font-size:14px}
+.live-status{display:block;text-align:center;height:24px;line-height:24px;margin-top:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.status.live::before{content:"";display:inline-block;width:.55em;height:.55em;margin-inline-end:.45em;border-radius:50%;background:var(--accent);animation:pulse 1s infinite;box-shadow:0 0 0 4px var(--glow)}
+.status .sec{opacity:.6;font-variant-numeric:tabular-nums}
+details>summary{cursor:pointer;font-weight:600;color:var(--accent);list-style:none;padding:4px 0;user-select:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";display:inline-block;transition:transform .2s}details[open]>summary::before{transform:rotate(90deg)}
+[dir=rtl] details>summary::before{content:"◂ "}[dir=rtl] details[open]>summary::before{transform:rotate(-90deg)}
+/* ===== المناطق القابلة للتمرير: بئر غائر + شريط ظاهر + تلاشٍ عند الحواف + وسم ===== */
+.scroll{position:relative;overflow:auto;background:var(--well);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 2px 6px #00000012;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.scroll::-webkit-scrollbar{width:8px}.scroll::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
+.scrollwrap{position:relative}
+.scrollwrap::after{content:"⇅ مرّر";position:absolute;bottom:8px;left:10px;font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 8px;pointer-events:none;opacity:.9}
+.scrollwrap.noscroll::after{display:none}
+/* ===== البداية ===== */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:stretch}
+#start .grid2{grid-template-columns:1.3fr 1fr;align-items:stretch;margin-top:16px} /* الأعمدة نفسها في الصفّين، والبطاقات بارتفاع واحد */
+.hero .steps{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.hero h2{font-size:26px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 14px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:4px 0}
+.step i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px}
+.step b{display:block}.step span{color:var(--muted);font-size:14px}
+.soon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.soon-grid div{border:1px dashed var(--line2);border-radius:14px;padding:12px;font-size:14px}
+.soon-grid b{display:block;font-size:14px}.soon-grid span{color:var(--muted);font-size:13px}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:10px;cursor:pointer}
+.consent input{margin-top:5px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.examples{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}.examples>.status{font-size:13px}
+.ex-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ex-list .chip{gap:7px}.ex-list .chip .ic{color:var(--muted-foreground)}
+/* ===== مساحة الفكرة ===== */
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px;align-items:start}
+.side{position:sticky;top:76px}
+.ideabox{max-height:320px;padding:14px 16px}
+.raw{white-space:pre-wrap;color:var(--muted);font-size:15px}
+.sep{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--accent);font-size:13px;font-weight:700;white-space:nowrap}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.refined{white-space:pre-wrap;font-size:16px}
+.changes{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:14px;list-style:none}
+.changes li::before{content:"✨ "}
+.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:inset 0 2px 6px #00000012}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools .btn{font-size:13px;padding:7px 12px}
+.dash{display:flex;gap:14px;align-items:center}
+.ring{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center}
+.ring b{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:22px;line-height:1;text-align:center}
+.ring small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}
+.dash h2{margin:0 0 8px;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{background:var(--well);border-radius:12px;padding:6px 4px;text-align:center}
+.tile b{display:block;font-size:18px;line-height:1.3}.tile span{font-size:11px;color:var(--muted)}
+.spark{display:block;width:100%;height:40px;margin-top:10px}
+.sparknote{font-size:12px;color:var(--muted);margin:10px 0 0;height:40px;display:flex;align-items:center}
+.score{display:grid;grid-template-columns:150px 1fr 50px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:8px;background:var(--well);border-radius:6px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s}
+.delta{font-size:12px;font-weight:700}.delta.up{color:var(--good)}.delta.down{color:var(--bad)}
+.today{background:var(--accent-soft);border-inline-start:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:12px}
+.today small{display:block;color:var(--accent);font-weight:700;font-size:12px}.today div{font-weight:600;font-size:15px}
+.chat{display:flex;flex-direction:column;gap:10px;height:min(52vh,460px);padding:12px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;font-size:15px;line-height:1.7}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);border-end-end-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:4px}
+.msg.sys{align-self:center;font-size:13px;color:var(--muted);padding:2px}
+.msg .verdict{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:0 8px;background:var(--accent-soft);color:var(--accent)}
+.msg .verdict.no{background:var(--bad-soft);color:var(--bad)}
+.msg ul{margin:4px 0;padding-inline-start:18px;white-space:normal}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;min-height:34px}
+.composer{display:flex;gap:8px;align-items:stretch}
+.composer textarea{min-height:52px;height:52px;max-height:160px;padding:12px 14px;resize:none}
+.composer .btn{flex:none;min-width:84px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.devil{background:var(--bad-soft);border-radius:12px;padding:8px 12px}.devil ul{margin:0}.devil li{color:var(--bad)}
+.good{background:var(--warm-soft);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:15px}
+.risk{display:flex;gap:8px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0}
+.pill{font-size:12px;border-radius:20px;padding:2px 10px;background:var(--well);white-space:nowrap;height:fit-content}
+ul,ol{margin:4px 0;padding-inline-start:20px}li{margin:3px 0}
+h3{font-size:14px;margin:14px 0 6px;color:var(--muted)}
+.stars{display:flex;gap:4px;direction:ltr;justify-content:center;margin:6px 0}
+.star{font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--line2);padding:2px;transition:transform .12s}
+.star:hover{transform:scale(1.15)}.star.on{color:#f5b301}
+.fb input{margin-top:8px;font-size:14px;padding:9px 12px}
+/* ===== السهم المنبّه ===== */
+.nudge{position:fixed;bottom:18px;left:calc(50% - 135px);transform:translateX(-50%);z-index:30;border-radius:999px;padding:9px 16px;background:var(--card);border:1px solid var(--accent);color:var(--accent);font-weight:600;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s;cursor:pointer;font:inherit;font-weight:600}
+.nudge.on{opacity:1;pointer-events:auto}
+.nudge .arr{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.nudge.up .arr{animation-name:bobup}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes bobup{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(4px)}}
+/* ===== الإعدادات ===== */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);width:min(600px,94vw);max-height:90vh;padding:0;box-shadow:var(--shadow)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
+.dlg{padding:20px;overflow:auto;max-height:86vh}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sec{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.sec h3{margin:0 0 4px;color:var(--ink);font-size:15px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
+.guide{background:var(--well);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}td,th{border:1px solid var(--line);padding:6px;text-align:start;vertical-align:top}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{font-weight:400;display:flex;gap:6px;align-items:center;margin:0;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:14px}
+.seg input{width:auto;accent-color:var(--accent)}
+.ok-banner{background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.warn{background:var(--warm-soft);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:14px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+@media (max-width:1100px){.work{grid-template-columns:1fr}.side{position:static}}
+@media (max-width:1023px){
+  .shell{grid-template-columns:1fr}
+  aside{position:fixed;top:60px;bottom:0;inset-inline-start:0;width:min(300px,86vw);height:auto;transform:translateX(100%);transition:transform .25s;box-shadow:var(--shadow)}
+  body.drawer aside{transform:none}
+  body.drawer .overlay{display:block;position:fixed;inset:60px 0 0 0;background:#0007;z-index:34}
+  .hero,.grid2{grid-template-columns:1fr}.nudge{left:50%}
+}
+@media (max-width:560px){main{padding:14px 12px 100px}.tag,.quota{display:none}.hero h2{font-size:22px}.score{grid-template-columns:118px 1fr 44px}.msg{max-width:94%}#langSel{max-width:118px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* v0.4: اللغتان + البثّ اللحظي + شفافية الدرجات */
+/* الهيكل ثابت دائماً؛ كل فقرة تتّجه وتتحاذى حسب لغتها هي (عربي يميناً، إنجليزي يساراً) — حتى النص الذي يتغيّر في الشات والفكرة */
+h1,h2,h3,p,li,label,summary,td,th,dd,dt,blockquote,.msg,.raw,.refined,.tag,.status,.sub,.lead,.step div,.step b,.step span,.soon-grid span,.soon-grid b,
+.today div,.today small,.good,.risk>span,.chip,.hist b,.hist small,.verdict,.tip,.lv-title,.lv-sec div,.lv-sec small,.sep,.warn,.ok-banner,.guide,.consent span,.sparknote,.changes li,.foot{unicode-bidi:plaintext;text-align:start}
+body.en .scrollwrap::after{content:"⇅ scroll"}
+[dir=ltr] .scrollwrap::after{left:auto;right:10px}
+@media (max-width:1023px){[dir=ltr] aside{transform:translateX(-100%)}[dir=ltr] body.drawer aside{transform:none}}
+.info{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--muted);cursor:help;margin-inline-start:4px;vertical-align:middle;background:var(--card);position:relative}
+.info:hover,.info:focus{color:var(--accent);border-color:var(--accent)}
+.info .tip{display:none;position:absolute;bottom:calc(100% + 6px);inset-inline-start:-8px;width:260px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;font-weight:400;color:var(--ink,inherit);line-height:1.6;z-index:20;text-align:start;white-space:normal}
+.info:hover .tip,.info:focus .tip{display:block}
+.info .tip b{display:block;color:var(--accent);margin-bottom:3px}
+#live{margin-top:16px}
+#live .lv-title{font-size:20px;font-weight:700;margin:4px 0 8px}
+#live .lv-sec{margin:10px 0 0}
+#live .lv-sec>small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+#live .caret::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--accent);margin-inline-start:2px}
+@keyframes blink{50%{opacity:0}}
+.msg.ai.typing{white-space:pre-wrap}
+.ver{font-size:11px;color:var(--muted);unicode-bidi:isolate}
+/* إرشاد خفيف لأول مرة فقط: نبضات ناعمة تتوقف وحدها، ولا شيء لمن أطفأ الحركة */
+@keyframes softPulse{0%{box-shadow:0 0 0 0 var(--glow)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes coachIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hint-pulse{animation:softPulse 1.8s ease-out 3}
+.coach{display:flex;width:fit-content;gap:8px;align-items:center;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:600;margin:0 0 10px;animation:coachIn .45s ease-out both}
+.coach i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink,#fff);font-size:12px}
+/* ================= v0.6 — نظام shadcn/ui الرسمي (neutral)، بلا أسلوب «تصميم الذكاء الصناعي» =================
+   القيم منقولة من ui.shadcn.com/docs/theming حرفياً. لا تدرّجات بنفسجية، لا نص متدرّج، لا خلفية منقّطة، لا إيموجي. */
+:root{--background:oklch(1 0 0);--foreground:oklch(0.145 0 0);--card-c:oklch(1 0 0);--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);
+  --secondary:oklch(0.97 0 0);--muted-c:oklch(0.97 0 0);--muted-foreground:oklch(0.52 0 0);--accent-c:oklch(0.97 0 0);--destructive:oklch(0.577 0.245 27.325);
+  --border:oklch(0.922 0 0);--input:oklch(0.922 0 0);--ring:oklch(0.708 0 0);--sidebar:oklch(0.985 0 0);--radius:0.625rem;
+  --success:oklch(0.6 0.13 155);--shadow-sm:0 1px 2px 0 rgb(0 0 0 / .05);--shadow-md:0 4px 6px -1px rgb(0 0 0 / .08),0 2px 4px -2px rgb(0 0 0 / .06)}
+:root[data-theme=dark]{--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card-c:oklch(0.205 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);
+  --secondary:oklch(0.269 0 0);--muted-c:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--accent-c:oklch(0.269 0 0);--destructive:oklch(0.704 0.191 22.216);
+  --border:oklch(1 0 0 / 10%);--input:oklch(1 0 0 / 15%);--ring:oklch(0.556 0 0);--sidebar:oklch(0.205 0 0);--success:oklch(0.72 0.15 155);--shadow-sm:0 1px 2px 0 rgb(0 0 0 / .4);--shadow-md:0 4px 12px -2px rgb(0 0 0 / .5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card-c:oklch(0.205 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);
+  --secondary:oklch(0.269 0 0);--muted-c:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--accent-c:oklch(0.269 0 0);--destructive:oklch(0.704 0.191 22.216);
+  --border:oklch(1 0 0 / 10%);--input:oklch(1 0 0 / 15%);--ring:oklch(0.556 0 0);--sidebar:oklch(0.205 0 0);--success:oklch(0.72 0.15 155);--shadow-sm:0 1px 2px 0 rgb(0 0 0 / .4);--shadow-md:0 4px 12px -2px rgb(0 0 0 / .5)}}
+/* ربط متغيّرات الصفحة القديمة بنظام shadcn */
+:root,:root[data-theme=dark]{--bg:var(--background);--bg2:var(--background);--card:var(--card-c);--soft:var(--muted-c);--well:var(--muted-c);--ink:var(--foreground);--muted:var(--muted-foreground);
+  --accent:var(--primary);--accent2:var(--primary);--accent3:var(--primary);--accent-ink:var(--primary-foreground);--accent-soft:var(--accent-c);--line:var(--border);--line2:var(--input);
+  --bad:var(--destructive);--bad-soft:color-mix(in oklab,var(--destructive) 8%,var(--card-c));--good:var(--success);--warm:var(--destructive);--warm-soft:var(--muted-c);
+  --glow:color-mix(in oklab,var(--ring) 35%,transparent);--shadow:var(--shadow-sm);--lift:var(--shadow-sm);--logo:var(--foreground)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:var(--background);--card:var(--card-c);--soft:var(--muted-c);--well:var(--muted-c);--ink:var(--foreground);--muted:var(--muted-foreground);--accent:var(--primary);--accent2:var(--primary);--accent-ink:var(--primary-foreground);--accent-soft:var(--accent-c);--line:var(--border);--line2:var(--input);--logo:var(--foreground)}}
+
+html{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{font-family:"Geist","IBM Plex Sans Arabic",ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:1.7;background:var(--background);color:var(--foreground);
+  -webkit-font-smoothing:antialiased;font-feature-settings:"rlig" 1,"calt" 1}
+[lang=ar] body,[lang=ar] textarea,[lang=ar] input,[lang=ar] button,[lang=ar] select{font-family:"IBM Plex Sans Arabic","Geist",ui-sans-serif,system-ui,sans-serif}
+.shell{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:60;height:56px;background:color-mix(in oklab,var(--background) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border);box-shadow:none}
+.shell{min-height:calc(100vh - 56px)}aside{top:56px;height:calc(100vh - 56px)}
+.ic{width:16px;height:16px;flex:none;vertical-align:-3px;stroke-width:2}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em}
+.logo{width:30px;height:30px;border-radius:0;background:none;color:var(--foreground);padding:0}.logo svg{width:100%;height:100%;display:block}
+h1{font-size:15px;font-weight:600}.tag{font-size:12px;color:var(--muted-foreground)}
+.quota{background:transparent;border:1px solid var(--border);color:var(--muted-foreground);border-radius:999px;font-size:12px}
+/* الأزرار بأسلوب shadcn: outline/ghost/default */
+.btn,select{height:36px;border-radius:calc(var(--radius) - 2px);border:1px solid var(--input);background:var(--background);color:var(--foreground);box-shadow:var(--shadow-sm);
+  padding:0 14px;font-size:14px;font-weight:500;gap:8px;transition:background-color .15s,color .15s,border-color .15s,transform .1s}
+.btn:hover,select:hover{background:var(--accent-c);border-color:var(--input);transform:none;box-shadow:var(--shadow-sm)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,select:focus-visible,.chip:focus-visible,.hist:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}
+.btn.icon{width:36px;height:36px;padding:0;color:var(--foreground);box-shadow:none;border-color:transparent;background:transparent}
+.btn.icon:hover{background:var(--accent-c)}
+.btn.primary{background:var(--primary);color:var(--primary-foreground);border:1px solid var(--primary);box-shadow:var(--shadow-sm);font-weight:500}
+.btn.primary:hover{background:color-mix(in oklab,var(--primary) 90%,var(--background));filter:none;box-shadow:var(--shadow-sm)}
+.btn.big{height:44px;font-size:15px}
+.btn.rec{background:var(--background);color:var(--foreground);border-color:var(--input)}
+.btn.rec .ic{color:var(--destructive)}
+.btn.rec.on{background:var(--destructive);border-color:var(--destructive);color:#fff;animation:none}.btn.rec.on .ic{color:#fff}
+.btn.soon{background:transparent;border-style:dashed;box-shadow:none;color:var(--muted-foreground)}
+.btn.busy{animation:none}
+.chip{height:auto;min-height:32px;border-radius:calc(var(--radius) - 2px);border:1px solid var(--input);background:var(--background);box-shadow:var(--shadow-sm);font-size:13px;padding:6px 12px;transition:background-color .15s}
+.chip:hover{background:var(--accent-c);color:var(--foreground);border-color:var(--input);transform:none}
+.badge{background:var(--secondary);color:var(--foreground);border:1px solid var(--border);border-radius:calc(var(--radius) - 4px);font-weight:500;font-size:11px;padding:0 6px}
+.card{background:var(--card-c);border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow-sm);padding:24px;margin:0 0 16px}
+.card h2{font-size:15px;font-weight:600;gap:8px;margin-bottom:6px}
+.card h2 .ic{color:var(--muted-foreground)}
+.sub,.lead{color:var(--muted-foreground);font-size:14px}
+textarea,input[type=text],input[type=password],input:not([type]){border:1px solid var(--input);background:transparent;border-radius:calc(var(--radius) - 2px);box-shadow:var(--shadow-sm);font-size:15px;padding:10px 12px}
+textarea:focus,input:focus,select:focus{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 45%,transparent);background:transparent}
+details>summary{color:var(--foreground);font-weight:500}
+a{color:var(--foreground);text-underline-offset:3px}
+.status.live::before{background:var(--foreground);box-shadow:none}
+/* الشريط الجانبي (مثل shadcn Sidebar) */
+aside{background:var(--sidebar);border-inline-end:1px solid var(--border);backdrop-filter:none}
+aside .top,aside .bottom{border-color:var(--border)}
+.hist{border-radius:calc(var(--radius) - 2px);padding:8px 10px;transition:background-color .15s}
+.hist:hover{background:var(--accent-c);border-color:transparent}
+.hist.on{background:var(--accent-c);border-color:transparent;box-shadow:none;font-weight:500}
+.hist .pct{color:var(--muted-foreground);font-weight:500}
+@media (min-width:1024px){
+  .shell{transition:grid-template-columns .22s cubic-bezier(.2,.8,.2,1)}
+  body.side-closed .shell{grid-template-columns:0 minmax(0,1fr)}
+  body.side-closed aside{visibility:hidden;overflow:hidden;border:0}
+}
+aside{transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}
+body.drawer .overlay{background:rgb(0 0 0 / .5);backdrop-filter:blur(2px)}
+/* ===== الصفحة الأولى: تستغل الشاشات الواسعة (عمود رئيسي + عمود جانبي للمعلومات) ===== */
+main{container-type:inline-size;padding:28px 28px 100px}
+.page{max-width:1320px}
+.hero-head{text-align:start;margin:4px 0 22px;max-width:none}
+.kicker{display:none}
+.display{font-size:clamp(26px,3.2cqi,40px);line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:0 0 8px;text-align:start;text-wrap:balance}
+.display .grad{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--muted-foreground)}
+.lead2{color:var(--muted-foreground);font-size:16px;margin:0;max-width:640px;text-align:start;text-wrap:pretty}
+#start{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:24px;align-items:start}
+#start>.hero,#start>.grid2{display:contents}
+#start .hero-head{grid-column:1;grid-row:1}
+#start .hero>.card:first-child{grid-column:1;grid-row:2/span 3;margin:0}
+#start .hero>.card:last-child{grid-column:2;grid-row:1/span 2;margin:0 0 16px}
+#start .grid2>.card:first-child{grid-column:2;grid-row:3;margin:0 0 16px}
+#start .grid2>.card:last-child{grid-column:2;grid-row:4;margin:0}
+.hero>.card:first-child h2{font-size:18px}
+.hero>.card:first-child textarea{min-height:200px;font-size:16px}
+.hero>.card:last-child .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.hero>.card:last-child .step{flex-direction:row;gap:12px;padding:8px 0}
+.step i{width:24px;height:24px;border-radius:999px;background:var(--secondary);color:var(--foreground);font-size:12px;font-weight:600;border:1px solid var(--border)}
+.step b{font-weight:500;font-size:14px}.step span{font-size:13px}
+.soon-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.soon-grid div{border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;padding:10px 0}
+.soon-grid div:last-child{border-bottom:0}
+.soon-grid b{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px}.soon-grid b .ic{color:var(--muted-foreground)}
+.soon-grid span{padding-inline-start:24px;display:block}
+.foot{grid-column:1/-1}
+@container (max-width:1060px){
+  #start{display:block}
+  #start>.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  #start>.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+  #start .hero>.card,#start .grid2>.card,#start .hero-head{margin:0;grid-column:auto!important;grid-row:auto!important}
+  #start .hero-head{margin:4px 0 22px}
+  .hero>.card:last-child .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero>.card:last-child .step{flex-direction:column;gap:6px}
+  .soon-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+}
+@container (max-width:680px){
+  #start>.grid2{grid-template-columns:minmax(0,1fr)}
+  .hero>.card:last-child .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .soon-grid{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:440px){.hero>.card:last-child .steps{grid-template-columns:minmax(0,1fr)}.hero>.card:last-child .step{flex-direction:row}main{padding:18px 14px 90px}.card{padding:18px}}
+@media (max-width:560px){main{padding:18px 14px 90px}#langSel{max-width:132px;font-size:13px;padding:0 8px}}
+/* ===== مساحة الفكرة ===== */
+.work{grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:20px}
+.side{top:72px}
+@container (max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+.scroll{background:var(--muted-c);border:1px solid var(--border);box-shadow:none;border-radius:calc(var(--radius) + 2px)}
+.scrollwrap::after{background:var(--background);border-color:var(--border)}
+.sep{color:var(--muted-foreground);font-weight:500}.sep::before,.sep::after{background:var(--border)}
+.changes{background:var(--secondary);border:1px solid var(--border)}
+.ring{width:88px;height:88px}.ring b{width:72px;height:72px;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile{background:var(--secondary);border:1px solid var(--border);border-radius:calc(var(--radius) - 2px)}
+.bar{height:6px;background:var(--secondary);border:0;border-radius:999px}
+.bar i{background:var(--primary);border-radius:999px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.today{background:var(--secondary);border:1px solid var(--border);border-inline-start:3px solid var(--foreground);border-radius:calc(var(--radius) + 2px)}
+.today small{display:flex;gap:6px;align-items:center;color:var(--muted-foreground);font-weight:500}
+.msg{border-radius:calc(var(--radius) + 4px);font-size:14.5px}
+.msg.me{background:var(--primary);color:var(--primary-foreground)}
+.msg.ai{background:var(--card-c);border:1px solid var(--border)}
+.msg .verdict{background:var(--secondary);color:var(--foreground);border:1px solid var(--border);font-weight:500}
+.msg .verdict.no{background:color-mix(in oklab,var(--destructive) 10%,var(--card-c));color:var(--destructive)}
+.devil{background:transparent;border:1px solid color-mix(in oklab,var(--destructive) 25%,var(--border));border-radius:calc(var(--radius) + 2px)}
+.devil li{color:var(--foreground)}.devil li::marker{color:var(--destructive)}
+.good{background:var(--secondary);border:1px solid var(--border)}
+.risk{border-bottom:1px solid var(--border)}.pill{background:var(--secondary);border:1px solid var(--border)}
+.delta.up{color:var(--success)}.delta.down{color:var(--destructive)}
+.coach{background:var(--primary);color:var(--primary-foreground);border-radius:calc(var(--radius) - 2px);font-weight:500;font-size:13px}
+.coach i{background:var(--primary-foreground);color:var(--primary)}
+.nudge{border-color:var(--border);color:var(--foreground);background:var(--card-c);box-shadow:var(--shadow-md)}
+.info{border-color:var(--border);color:var(--muted-foreground)}.info .tip{box-shadow:var(--shadow-md);border-radius:var(--radius)}.info .tip b{color:var(--foreground)}
+dialog{border-radius:calc(var(--radius) + 4px);border-color:var(--border);box-shadow:0 20px 50px -12px rgb(0 0 0 / .35)}
+dialog[open]{animation:dlgIn .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.ok-banner,.guide,.warn{background:var(--secondary);border:1px solid var(--border)}
+.sec{border-color:var(--border)}
+#live{border-style:solid}
+
+/* ===== وضوح بصري بالألوان الدلالية (Tailwind/shadcn): أحمر = خطر/ضعف، كهرماني = متوسط، أخضر = قوة، أزرق = ما تفعله الآن ===== */
+:root{--c-red:#b91c1c;--c-amber:#b45309;--c-green:#15803d;--c-blue:#2563eb;--t-red:#fef2f2;--t-amber:#fffbeb;--t-green:#f0fdf4;--t-blue:#eff6ff}
+:root[data-theme=dark]{--c-red:#f87171;--c-amber:#fbbf24;--c-green:#4ade80;--c-blue:#60a5fa;--t-red:#2a1215;--t-amber:#2a1f0b;--t-green:#0f2418;--t-blue:#0f1b33}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--c-red:#f87171;--c-amber:#fbbf24;--c-green:#4ade80;--c-blue:#60a5fa;--t-red:#2a1215;--t-amber:#2a1f0b;--t-green:#0f2418;--t-blue:#0f1b33}}
+.lv-lo{--lv:var(--c-red)}.lv-mid{--lv:var(--c-amber)}.lv-hi{--lv:var(--c-green)}
+.bar.lv-lo i,.bar.lv-mid i,.bar.lv-hi i{background:var(--lv)}
+.score b.lv-lo,.score b.lv-mid,.score b.lv-hi{color:var(--lv)}
+.ring b{color:var(--lv,var(--foreground))}
+.pill.sev-hi{background:var(--t-red);color:var(--c-red);border-color:color-mix(in oklab,var(--c-red) 30%,transparent)}
+.pill.sev-mid{background:var(--t-amber);color:var(--c-amber);border-color:color-mix(in oklab,var(--c-amber) 30%,transparent)}
+.pill.sev-lo{background:var(--t-green);color:var(--c-green);border-color:color-mix(in oklab,var(--c-green) 30%,transparent)}
+.msg .verdict.yes{background:var(--t-green);color:var(--c-green);border-color:color-mix(in oklab,var(--c-green) 30%,transparent)}
+.msg .verdict.part{background:var(--t-amber);color:var(--c-amber);border-color:color-mix(in oklab,var(--c-amber) 30%,transparent)}
+.msg .verdict.no{background:var(--t-red);color:var(--c-red);border-color:color-mix(in oklab,var(--c-red) 30%,transparent)}
+.today{background:var(--t-blue);border-color:color-mix(in oklab,var(--c-blue) 25%,transparent);border-inline-start-color:var(--c-blue)}
+.today small,.today small .ic{color:var(--c-blue)}
+.good{background:var(--t-green);border-color:color-mix(in oklab,var(--c-green) 25%,transparent)}.good b,.good .ic{color:var(--c-green)}
+.devil{background:var(--t-red);border-color:color-mix(in oklab,var(--c-red) 25%,transparent)}.devil li::marker{color:var(--c-red)}
+h3:has(+ .devil),.card h3{color:var(--muted-foreground)}
+.delta.up{color:var(--c-green)}.delta.down{color:var(--c-red)}
+.changes{background:var(--t-green);border-color:color-mix(in oklab,var(--c-green) 25%,transparent)}
+.coach{background:#1d4ed8;color:#fff}.coach i{background:#fff;color:#1d4ed8}
+/* ===== ألوان الواجهة (shadcn الرسمية) — يختارها المستخدم ===== */
+:root[data-accent=blue]{--primary:hsl(221.2 83.2% 53.3%);--primary-foreground:hsl(210 40% 98%);--ring:hsl(221.2 83.2% 53.3%)}
+:root[data-accent=green]{--primary:hsl(142.1 76.2% 36.3%);--primary-foreground:hsl(355.7 100% 97.3%);--ring:hsl(142.1 76.2% 36.3%)}
+:root[data-accent=violet]{--primary:hsl(262.1 83.3% 57.8%);--primary-foreground:hsl(210 20% 98%);--ring:hsl(262.1 83.3% 57.8%)}
+:root[data-accent=orange]{--primary:hsl(24.6 95% 53.1%);--primary-foreground:hsl(60 9.1% 97.8%);--ring:hsl(24.6 95% 53.1%)}
+:root[data-accent=rose]{--primary:hsl(346.8 77.2% 49.8%);--primary-foreground:hsl(355.7 100% 97.3%);--ring:hsl(346.8 77.2% 49.8%)}
+:root[data-theme=dark][data-accent=blue]{--primary:hsl(217.2 91.2% 59.8%);--primary-foreground:hsl(222.2 47.4% 11.2%)}
+:root[data-theme=dark][data-accent=green]{--primary:hsl(142.1 70.6% 45.3%);--primary-foreground:hsl(144.9 80.4% 10%)}
+:root[data-theme=dark][data-accent=violet]{--primary:hsl(263.4 70% 50.4%)}
+:root[data-theme=dark][data-accent=orange]{--primary:hsl(20.5 90.2% 48.2%)}
+/* قائمة المظهر */
+.appear{position:absolute;top:50px;inset-inline-end:12px;z-index:70;width:260px;background:var(--card-c);border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow-md);padding:12px;animation:dlgIn .14s ease-out}
+.appear h4{margin:4px 2px 8px;font-size:12px;font-weight:500;color:var(--muted-foreground)}
+.seg2{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--secondary);border-radius:calc(var(--radius) - 2px);padding:3px;margin-bottom:12px}
+.seg2 button{height:32px;border:0;border-radius:calc(var(--radius) - 4px);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted-foreground)}
+.seg2 button[aria-pressed=true]{background:var(--card-c);color:var(--foreground);box-shadow:var(--shadow-sm)}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.swatches button{aspect-ratio:1;border-radius:999px;border:2px solid var(--card-c);box-shadow:0 0 0 1px var(--border);cursor:pointer;background:var(--sw)}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 2px var(--foreground)}
+
+/* عناوين الأقسام: أيقونة في شارة ملوّنة تدل على نوع القسم */
+.card h2 .ic{box-sizing:content-box;width:16px;height:16px;padding:7px;border-radius:9px;background:var(--secondary);color:var(--foreground);flex:none}
+.card h2{font-size:16px;gap:10px;margin-bottom:10px}
+.tone-blue .ic{background:var(--t-blue)!important;color:var(--c-blue)!important}
+.tone-green .ic{background:var(--t-green)!important;color:var(--c-green)!important}
+.tone-amber .ic{background:var(--t-amber)!important;color:var(--c-amber)!important}
+.tone-red .ic{background:var(--t-red)!important;color:var(--c-red)!important}
+.tone-orange .ic{background:color-mix(in oklab,#ea580c 12%,var(--card-c))!important;color:#ea580c!important}
+.tone-violet .ic{background:color-mix(in oklab,#7c3aed 12%,var(--card-c))!important;color:#7c3aed!important}
+h2.tone-red{color:var(--c-red)}
+.devil{padding:10px 14px}.devil li{font-weight:500;margin:6px 0}
+.devil-cta{margin-top:12px;width:100%;border-color:color-mix(in oklab,var(--c-red) 35%,var(--input));color:var(--c-red)}
+.devil-cta:hover{background:var(--t-red)}
+
+/* قواعد Vercel: لمس سريع، لا ارتداد في الأدراج، تركيز ظاهر، رابط تخطٍّ */
+button,.btn,.chip,.hist,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+dialog,.dlg{overscroll-behavior:contain}.scroll,textarea{overscroll-behavior:auto}/* v0.13: حين ينتهي المربع ينتقل السكرول للصفحة */
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--primary);color:var(--primary-foreground);padding:8px 14px;border-radius:var(--radius);text-decoration:none}
+.skip:focus{top:10px}
+.brand:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent);border-radius:8px}
+.score{font-variant-numeric:tabular-nums}
+
+/* العمود الجانبي للنتائج: لا «لاصق» حين يكون أطول من الشاشة (كان أسفله مقطوعاً لا يُوصل إليه) */
+.side{position:static!important}
+
+/* ===== v0.9 تحسينات التوازن والمسافات ===== */
+/* مسافة ثابتة بين كل أيقونة ونصّها في الصفحة كلها */
+.good b,.today small,.soon-grid b,.hist b,.btn,.chip,h2,h3,.kicker{gap:8px}
+.good b{display:inline-flex;align-items:center;margin-inline-end:6px}
+.good b .ic{color:var(--c-green)}
+.info{margin-inline-start:6px}
+.score>span{display:inline-flex;align-items:center;min-width:0}
+/* الرأس: كل العناصر بارتفاع واحد 36px ومحاذاة واحدة */
+header .in{gap:8px}
+.quota{height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:calc(var(--radius) - 2px);font-size:12.5px}
+#langSel{height:36px}
+/* حلقة الجدوى: الرقم في المنتصف تماماً، ويتسع لـ100% */
+.ring{width:104px;height:104px}
+.ring b{width:84px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:24px;line-height:1;letter-spacing:-.02em}
+.ring small{margin:0;font-size:10.5px;max-width:70px;text-align:center;line-height:1.25;letter-spacing:0;color:var(--muted-foreground)}
+/* مربع النقاش: بلا مساحة فارغة كبيرة، وحقل واحد بزر داخله */
+.chat{height:auto;min-height:120px;max-height:min(56vh,520px)}
+.composer{position:relative;display:block;margin-top:4px}
+.composer textarea{width:100%;min-height:56px;height:56px;padding-inline-end:56px;padding-block:15px;border-radius:calc(var(--radius) + 2px);font-size:15px}
+.composer #send{position:absolute;inset-inline-end:10px;bottom:10px;width:36px;height:36px;min-width:0;padding:0;border-radius:999px}
+.composer #send .ic{width:18px;height:18px}
+.chips{margin:10px 0 8px}
+.chip{max-width:100%}
+/* بطاقة التقييم */
+.fb h2{justify-content:flex-start}
+.stars{justify-content:flex-start;margin:10px 0 4px}
+/* مفتاح المشاركة: واضح، أزرق، وموجود دائماً */
+.share-row{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:14px;border:1px solid color-mix(in oklab,var(--c-blue) 25%,var(--border));background:var(--t-blue);border-radius:calc(var(--radius) + 2px);cursor:pointer}
+.share-row .txt{flex:1;min-width:0;font-size:13px;line-height:1.55;color:var(--foreground)}
+.share-row .txt small{display:block;color:color-mix(in oklab,var(--foreground) 70%,transparent);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:22px;border-radius:999px;background:var(--input);position:relative;cursor:pointer;transition:background-color .15s;margin:0;border:0}
+.switch::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0 / .2);transition:inset-inline-start .15s}
+.switch:checked{background:var(--c-blue)}
+.switch:checked::after{inset-inline-start:20px}
+.switch:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--c-blue) 40%,transparent)}
+aside .share-row{margin:0 0 10px;padding:10px 12px}
+.dlg-head h2,.ok-banner{display:flex;gap:8px;align-items:center}.ok-banner{align-items:flex-start}.ok-banner .ic{margin-top:4px}
+/* ===== v0.10: مربع كتابة مثل Claude (الحقل يكبر مع النص، والمايك والإرسال داخل المربع) ===== */
+.cbox{position:relative;border:1px solid var(--input);border-radius:calc(var(--radius) + 6px);background:var(--card-c);box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
+.cbox:focus-within{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 35%,transparent)}
+.cbox textarea{display:block;width:100%;border:0!important;box-shadow:none!important;background:transparent!important;resize:none;overflow-y:hidden;min-height:0;padding:14px 16px 4px;font-size:15.5px;line-height:1.7;outline:none}
+#cbStart textarea{min-height:96px}
+.cbar{display:flex;align-items:center;gap:8px;padding:6px 8px 8px 12px}
+[dir=rtl] .cbar{padding:6px 12px 8px 8px}
+.cbar .cnote{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar>span:empty{flex:1}
+.cact{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.btn.mic{width:34px;height:34px;border-radius:999px;color:var(--muted-foreground)}
+.btn.mic:hover{color:var(--foreground)}
+.btn.mic.on{background:var(--c-red);color:#fff;animation:micPulse 1.6s ease-out infinite}
+.btn.mic.busy-mic .ic{animation:spin .9s linear infinite}
+@keyframes micPulse{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--c-red) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.send-round{width:34px;height:34px;padding:0;border-radius:999px}
+.send-pill{height:36px;border-radius:999px;padding:0 16px;gap:8px}
+.composer{display:none}
+.msg.ai{white-space:normal}.msg p{margin:0 0 6px}.msg p:last-child{margin:0}.msg ul,.msg ol{margin:4px 0 6px;padding-inline-start:20px}
+/* فقاعة الإرشاد: عائمة فوق المربع بسهم، لا جزء من التخطيط */
+.tip-pop{position:absolute;inset-inline-start:14px;top:calc(100% + 12px);z-index:5;max-width:min(360px,calc(100% - 28px));background:var(--foreground);color:var(--background);
+  border-radius:calc(var(--radius) + 2px);padding:12px 36px 12px 14px;font-size:13px;line-height:1.6;box-shadow:var(--shadow-md);animation:dlgIn .2s ease-out}
+[dir=rtl] .tip-pop{padding:12px 14px 12px 36px}
+.tip-pop b{display:block;margin-bottom:2px}.tip-pop::after{content:"";position:absolute;bottom:100%;inset-inline-start:22px;border:7px solid transparent;border-bottom-color:var(--foreground)}
+.tip-pop .x{position:absolute;top:6px;inset-inline-end:6px;width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:inherit;opacity:.7;cursor:pointer;display:grid;place-items:center}
+.tip-pop .x:hover{opacity:1;background:color-mix(in oklab,var(--background) 15%,transparent)}
+.coach{display:none!important}
+/* أسماء أزرار البرامج: شارة مستقلة الاتجاه فلا تنقلب الجملة */
+kbd.ui{unicode-bidi:isolate;direction:ltr;display:inline-block;font:500 12.5px/1.6 "Geist",ui-sans-serif,system-ui;padding:0 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;background:var(--secondary);color:var(--foreground);white-space:nowrap;margin:0 2px}
+ol.steps-ui{padding-inline-start:22px;margin:6px 0 10px}ol.steps-ui li{margin:6px 0;line-height:1.9}
+/* أشرطة تمرير نحيفة بلون الثيم، بلا أسهم */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in oklab,var(--foreground) 22%,transparent) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in oklab,var(--foreground) 20%,transparent);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:color-mix(in oklab,var(--foreground) 35%,transparent)}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+
+/* ===== الحركة الهادفة: تخبر المستخدم بما تغيّر، لا زينة ===== */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.enter>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.06s}.enter>*:nth-child(3){animation-delay:.12s}.enter>*:nth-child(4){animation-delay:.18s}.enter>*:nth-child(5){animation-delay:.24s}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+.skel{height:12px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,var(--secondary) 25%,color-mix(in oklab,var(--secondary) 60%,var(--border)) 50%,var(--secondary) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.msg.ai.typing{animation:rise .3s ease-out both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media (prefers-reduced-motion:reduce){.enter>*,.skel,.msg.ai.typing,dialog[open]{animation:none!important}}
+
+/* v0.10.3 — الجوال: رأس نظيف بلا تداخل، والنتيجة أولاً، وخط تطوّر واضح */
+.quota-m{display:none}
+@media (max-width:640px){
+  header .in{gap:6px;padding:0 10px}
+  .quota{display:none!important}
+  .tag{display:none}
+  .brand{gap:8px}.brand .logo{flex:none}
+  h1{white-space:nowrap}
+  #langSel{max-width:104px;font-size:13px;padding:0 6px}
+  header .btn.icon{width:36px;height:36px;flex:none}
+  .quota-m{display:block;font-size:12px;color:var(--muted-foreground);margin:0 0 10px;text-align:start}
+  .quota-m b{color:var(--foreground)}
+}
+@media (max-width:370px){#langSel{max-width:92px}h1{font-size:14px}}
+@container (max-width:900px){
+  .work{display:flex;flex-direction:column;gap:16px}
+  .work>div:first-child,.work>.side{display:contents}
+  .work>.side>.card:first-child{order:-1}
+  .work .card{margin:0}
+}
+.spark{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}
+.spark .ax{stroke:var(--border);stroke-width:1}
+.spark text{font-size:11px;fill:var(--muted-foreground);font-family:inherit}
+.spark text.v{font-size:12px;font-weight:600;fill:var(--foreground)}
+
+/* v0.11.0 — نقد impeccable: تقييم واضح، تدرّج عناوين، كثافة أقل */
+.fb-sub{margin:0 0 4px;font-size:13.5px}
+.fb-l{display:block;margin:12px 0 6px;font-size:14px;font-weight:600;color:var(--foreground)}
+.fb-l small{font-weight:400;color:var(--muted-foreground);font-size:12px}
+.fb textarea{width:100%;min-height:0;font-size:14.5px;padding:10px 12px;line-height:1.6;resize:vertical}
+.star{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--muted-foreground)}
+.star svg{width:26px;height:26px;stroke-width:1.75}
+.star.on{color:#d97706}.star.on svg{fill:#f59e0b;stroke:#d97706}
+.star:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.card h2{font-size:17px}
+.dash h2{font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.card h3{font-size:15px;font-weight:600}
+p,.sub,li{text-wrap:pretty}
+details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{margin:0}details.fold[open]>summary h2{margin-bottom:10px}
+details.fold>summary h2::after{content:"";margin-inline-start:auto;width:8px;height:8px;border:solid var(--muted-foreground);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details.fold[open]>summary h2::after{transform:rotate(-135deg)}
+.fold-hint{font-weight:400;font-size:12px;color:var(--muted-foreground)}
+#cbStart{box-shadow:none}
+.soon-grid div{padding:12px 14px}
+
+/* v0.11.1 — cro: ثقة صادقة تحت العنوان، ودعوة تقييم قريبة من النتيجة */
+.trust{margin:10px 0 0;font-size:13.5px;color:var(--muted-foreground);text-align:start}
+.trust b{color:var(--foreground);font-weight:600}
+.rate-link{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border:1px dashed var(--border);border-radius:12px;background:transparent;color:var(--foreground);font:inherit;font-size:14px;cursor:pointer;text-align:start}
+.rate-link .ic{color:#d97706}.rate-link:hover{background:var(--secondary)}
+
+/* v0.11.1 — فحص الجوال (mobile-responsiveness): لا تكبير آيفون عند الكتابة، أهداف لمس ٤٤، ارتفاع الشاشة الحقيقي */
+@supports (height:100dvh){.shell{min-height:calc(100dvh - 56px)}aside{height:calc(100dvh - 56px)}}
+@media (pointer:coarse),(max-width:640px){
+  input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}
+  .cbox .btn.icon,#send,#run~.btn.icon,#rec,#recSay{min-width:44px;min-height:44px}
+  #run,#goDebate,.chip,#editRaw,.btn.soon{min-height:44px}
+  header .btn.icon{width:40px;height:40px}#langSel{height:40px}
+  details>summary{min-height:44px;display:flex;align-items:center}
+}
+@media (max-width:640px){#langSel{max-width:128px;padding:0 4px}}@media (max-width:370px){#langSel{max-width:112px;font-size:14px!important}header .in{gap:4px}}
+/* v0.12: سؤال السهولة + نافذة التقييم + نبض البطاقة */
+.ease{display:flex;gap:6px;margin-top:2px}
+.ease button{flex:1;min-height:44px;border:1px solid var(--border);border-radius:10px;background:var(--card-c);color:var(--foreground);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:transform .12s,background .15s,color .15s}
+.ease button:active{transform:scale(.94)}
+.ease button.on{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.ease-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-foreground);margin-top:4px}
+#rateDlg{width:min(460px,94vw)}
+#rateDlg .fb{border:0;box-shadow:none;margin:0;background:none}
+.rate-later{background:none;border:0;color:var(--muted-foreground);font:inherit;font-size:14px;cursor:pointer;width:100%;margin-top:4px;min-height:44px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgb(245 158 11/.55)}70%{box-shadow:0 0 0 14px rgb(245 158 11/0)}100%{box-shadow:0 0 0 0 rgb(245 158 11/0)}}
+.fb.pulse{animation:ring 1.6s ease-out 3}
+@keyframes starPop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+#rateDlg[open] .star{animation:starPop .42s cubic-bezier(.2,.8,.2,1) both}
+#rateDlg[open] .star:nth-child(2){animation-delay:.06s}#rateDlg[open] .star:nth-child(3){animation-delay:.12s}
+#rateDlg[open] .star:nth-child(4){animation-delay:.18s}#rateDlg[open] .star:nth-child(5){animation-delay:.24s}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@media (max-width:640px){#rateDlg{margin:auto auto 0;width:100vw;max-width:100vw;border-radius:20px 20px 0 0}#rateDlg[open]{animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}}
+@media (prefers-reduced-motion:reduce){.fb.pulse,#rateDlg[open],#rateDlg[open] .star{animation:none!important}}
+/* v0.13: التدرّج — الأهم ملوّن والباقي هادئ */
+.card.primary{background:color-mix(in oklab,var(--c-blue) 4%,var(--card-c));border-color:color-mix(in oklab,var(--c-blue) 30%,var(--border));box-shadow:0 1px 2px rgb(0 0 0/.04),0 10px 28px -14px color-mix(in oklab,var(--c-blue) 45%,transparent)}
+.card.primary .cbox{border-color:color-mix(in oklab,var(--c-blue) 38%,var(--input))}
+.card.primary .cbox:focus-within{border-color:var(--c-blue);box-shadow:0 0 0 3px color-mix(in oklab,var(--c-blue) 22%,transparent)}
+.card.quiet h2 .ic{background:var(--muted-c)!important;color:var(--muted-foreground)!important}
+.card.quiet h2{font-size:16px}
+.devil-cta.go{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.devil-cta.go:hover{background:color-mix(in oklab,var(--foreground) 88%,var(--background))}
+/* زر التفكير */
+.think{height:36px;min-height:36px;padding:0 10px;border-radius:999px;font-size:13px;gap:6px;color:var(--muted-foreground);background:transparent;border:1px solid var(--border)}
+.think[aria-pressed=true]{color:var(--c-blue);border-color:color-mix(in oklab,var(--c-blue) 45%,var(--border));background:color-mix(in oklab,var(--c-blue) 8%,transparent)}
+.msg.thinking{color:var(--muted-foreground);font-size:13.5px;display:flex;align-items:center;gap:8px;background:transparent;border-style:dashed}
+.msg.thinking .ic{animation:thinkP 1.4s ease-in-out infinite}
+@keyframes thinkP{50%{opacity:.35}}
+@media (max-width:640px){#langSel{max-width:96px;text-overflow:ellipsis}header .in{gap:4px}}
+@media (max-width:400px){#langSel{max-width:82px;padding-inline:6px}header .btn.icon{width:40px;min-width:40px}}
+/* v0.13: كل نص يكتبه الذكاء أو المستخدم يأخذ اتجاهه من محتواه، أياً كانت لغة الواجهة */
+#work .dash h2,#work li,.refined,.raw,.devil,.devil li,.msg,.msg p,.msg li,#work .today div,.score>span{unicode-bidi:plaintext;text-align:start}
+#work .card{min-width:0;max-width:100%;box-sizing:border-box}#work .tools{flex-wrap:wrap}
+#guideHost h2{display:flex;gap:10px;align-items:center}
+/* v0.13.1: أثناء الإرسال يحلّ الدوّار محلّ السهم في وسط الزر، لا بجانبه */
+#send.busy .ic,.send-pill.busy .ic{display:none}#send.busy{display:grid;place-items:center}#send.busy::before{margin:0;width:16px;height:16px}
+/* الجولة التعليمية */
+.mqc{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--foreground);color:var(--background);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px -12px rgb(0 0 0/.45);transition:top .25s cubic-bezier(.2,.8,.2,1),left .25s cubic-bezier(.2,.8,.2,1),opacity .2s;opacity:0}
+.mqc.on{opacity:1}
+.mqc b{display:block;font-size:14.5px;margin-bottom:4px}
+.mqc p{margin:0 0 10px;font-size:13.5px;line-height:1.7;opacity:.92}
+.mqc .crow{display:flex;gap:8px;align-items:center}
+.mqc button{font:inherit;font-size:13px;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer;border:1px solid transparent}
+.mqc .c-go{background:var(--background);color:var(--foreground);font-weight:600}
+.mqc .c-x{background:transparent;color:var(--background);opacity:.75;border-color:color-mix(in oklab,var(--background) 30%,transparent)}
+.mqc .c-n{margin-inline-start:auto;font-size:12px;opacity:.6}
+.mqc .c-top{position:absolute;top:8px;inset-inline-end:8px;display:flex;gap:2px}
+.mqc .c-ic{width:32px;height:32px;min-height:32px;padding:0;display:grid;place-items:center;background:transparent;color:var(--background);opacity:.7;border-radius:8px}
+.mqc .c-ic:hover{opacity:1;background:color-mix(in oklab,var(--background) 14%,transparent)}
+.mqc b{padding-inline-end:70px}
+.mqc .c-back{background:transparent;color:var(--background);border-color:color-mix(in oklab,var(--background) 30%,transparent)}
+.mqc .c-wait{font-size:12.5px;opacity:.75}
+.mqc .c-later{font-size:12.5px;opacity:.7;margin-top:-4px}
+.mqc.min{width:auto;max-width:calc(100vw - 24px);padding:0;border-radius:999px}
+.mqc .c-pill{display:flex;align-items:center;gap:8px;background:transparent;color:var(--background);font-weight:600;padding:0 16px;min-height:44px;max-width:100%}
+.mqc .c-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.mqc.min{right:auto}}
+.coach-hl{outline:2px solid var(--c-blue)!important;outline-offset:4px;border-radius:12px;animation:coachRing 1.8s ease-out infinite}
+@keyframes coachRing{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--c-blue) 45%,transparent)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:640px){.mqc{left:12px!important;right:12px;width:auto;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))}}
+#guideDlg{width:min(560px,94vw)}
+#guideDlg ol{margin:8px 0 14px;padding-inline-start:22px;line-height:1.9}
+#guideDlg .gnote{font-size:13px;color:var(--muted-foreground);background:var(--muted-c);border-radius:10px;padding:10px 12px;margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){.mqc,.coach-hl,.msg.thinking .ic{animation:none!important;transition:none!important}}
+/* v0.14: شريط الخطوات — أين أنا وما التالي */
+.journey{display:flex;gap:6px;list-style:none;margin:2px 0 14px;padding:0}
+.journey li{flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--border);background:var(--card-c);color:var(--muted-foreground);font-size:13px;min-width:0;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.journey li i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12.5px;background:var(--muted-c);color:var(--muted-foreground);transition:background .2s,color .2s}
+.journey li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.journey li.now{border-color:var(--c-blue);background:color-mix(in oklab,var(--c-blue) 10%,var(--card-c));color:var(--foreground);font-weight:600;box-shadow:0 0 0 3px color-mix(in oklab,var(--c-blue) 14%,transparent)}
+.journey li.now i{background:#1d4ed8;color:#fff}
+.journey li.done{color:var(--foreground)}
+.journey li.done i{background:color-mix(in oklab,var(--c-green) 20%,transparent);color:var(--c-green)}
+#work>.journey{margin:0 0 16px}
+@media (max-width:560px){.journey li:not(.now){flex:none;padding:8px}.journey li:not(.now) span{display:none}}
+#run.ready{animation:readyRing 1.5s ease-out 2}
+@keyframes readyRing{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--c-blue) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@media (prefers-reduced-motion:reduce){#run.ready{animation:none}}
+/* v0.15: مؤشر الحد اليومي — دائرة تمتلئ مثل Claude */
+.qwrap{position:relative;display:flex}
+.qring{position:relative;width:36px;height:36px;min-width:36px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:999px;color:var(--foreground)}
+.qring.hidden{display:none}
+.qring svg{position:absolute;inset:3px;width:30px;height:30px;transform:rotate(-90deg)}
+[dir=rtl] .qring svg{transform:rotate(-90deg) scaleY(-1)}
+.qring circle{fill:none;stroke-width:3.2}
+.qring .qbg{stroke:var(--border)}
+.qring .qfg{stroke:var(--c-green);stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dasharray .5s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.qring.lv-mid .qfg{stroke:var(--c-amber)}.qring.lv-lo .qfg{stroke:var(--c-red)}
+.qring b{position:relative;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.qring:hover{background:var(--muted-c)}
+.qpop{position:absolute;top:calc(100% + 8px);inset-inline-end:-60px;z-index:50;width:250px;background:var(--card-c);border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 40px -14px rgb(0 0 0/.35);padding:14px}
+.qpop.hidden{display:none}
+.qpop .qh{display:block;font-size:14px;margin-bottom:10px}
+.qrow{margin:0 0 10px}.qtop{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:var(--muted-foreground)}.qtop b{color:var(--foreground);font-variant-numeric:tabular-nums}
+.qbar{height:6px;border-radius:99px;background:var(--muted-c);overflow:hidden}.qbar i{display:block;height:100%;border-radius:99px;background:var(--c-green);transition:width .5s}
+.qbar.lv-mid i{background:var(--c-amber)}.qbar.lv-lo i{background:var(--c-red)}
+.qpop .qn{margin:4px 0 0;font-size:12px;color:var(--muted-foreground)}
+.qlow{margin:8px 0 0;font-size:13px;color:var(--c-amber);display:flex;gap:6px;align-items:center}.qlow.hidden{display:none}
+@media (max-width:640px){.qpop{position:fixed;top:60px;left:12px;right:12px;width:auto;inset-inline-end:auto}}
+</style>
+<script>/* الثيم الأبيض افتراضياً قبل أول رسم، واختيار المستخدم محفوظ */try{const t=localStorage.getItem("maqil.theme")||"light";if(t!=="auto")document.documentElement.dataset.theme=t;const a=localStorage.getItem("maqil.accent");if(a&&a!=="neutral")document.documentElement.dataset.accent=a}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body>
+<a class="skip" href="#text">تخطَّ إلى كتابة فكرتك</a>
+<header><div class="in">
+  <button id="menuBtn" class="btn icon" aria-label="إظهار السجل أو إخفاؤه" title="إظهار السجل أو إخفاؤه"><i data-lucide="panel-left" class="ic"></i></button>
+  <div class="brand" id="home" role="button" tabindex="0"><div class="logo"><svg aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke-width="6" stroke-linecap="round">
+<path stroke="#2563EB" d="M24.4 16.8A17 17 0 0 1 39.6 16.8"/><path stroke="currentColor" d="M47.2 24.4A17 17 0 0 1 47.2 39.6"/>
+<path stroke="currentColor" d="M39.6 47.2A17 17 0 0 1 24.4 47.2"/><path stroke="currentColor" d="M16.8 39.6A17 17 0 0 1 16.8 24.4"/></g>
+<circle cx="32" cy="6" r="5" fill="#2563EB"/><circle cx="58" cy="32" r="5" fill="currentColor"/><circle cx="32" cy="58" r="5" fill="currentColor"/><circle cx="6" cy="32" r="5" fill="currentColor"/>
+<path fill="#F59E0B" d="M32 21C33.3 28.2 35.8 30.7 43 32C35.8 33.3 33.3 35.8 32 43C30.7 35.8 28.2 33.3 21 32C28.2 30.7 30.7 28.2 32 21Z"/></svg></div><div style="min-width:0"><h1 translate="no">مقيل</h1><p class="tag">من كلام المقيل إلى خطة تُنفَّذ</p></div></div>
+  <div class="qwrap"><button id="quota" class="qring hidden" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="qbg" cx="18" cy="18" r="15" pathLength="100"/><circle class="qfg" cx="18" cy="18" r="15" pathLength="100"/></svg><b></b></button><div id="qpop" class="qpop hidden" role="dialog"></div></div>
+  <select id="langSel" aria-label="لغة الرد" title="لغة ولهجة الرد">
+    <option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="msa">العربية (فصحى)</option>
+    <optgroup label="لهجة عربية"><option value="gulf">خليجي</option><option value="egyptian">مصري</option>
+    <option value="levantine">شامي</option><option value="yemeni">يمني</option></optgroup>
+  </select>
+  <button id="guideBtn" class="btn icon" type="button"><i data-lucide="circle-help" class="ic"></i></button>
+  <button id="themeBtn" class="btn icon" aria-label="المظهر" title="المظهر: تلقائي"><i data-lucide="sun-moon" class="ic"></i></button>
+  <button id="openSettings" class="btn icon" title="الإعدادات" aria-label="الإعدادات"><i data-lucide="settings" class="ic"></i></button>
+</div></header>
+
+<div class="shell">
+  <aside id="aside" aria-label="سجل الأفكار">
+    <div class="top"><button id="newIdea" class="btn primary big" style="font-size:15px;padding:10px">＋ فكرة جديدة</button></div>
+    <div class="list scroll" id="hist" style="border:0;border-radius:0;box-shadow:none;background:transparent"></div>
+    <div class="bottom">
+      <p id="quota2" class="quota-m"></p>
+      <label class="share-row"><input type="checkbox" class="switch share-sw" id="share3" role="switch" checked><span class="txt">شارك فكرتي لتحسين مقيل<small>بدون اسمك. أوقفها متى شئت من هنا أو من السجل الجانبي.</small></span></label>
+      <details><summary>حفظ ونقل أفكاري</summary>
+        <p class="status" style="margin:4px 0 8px;font-size:12px">الأفكار محفوظة في هذا المتصفح. احفظ نسخة لتنقلها لجهاز آخر.</p>
+        <div style="display:grid;gap:6px">
+          <button id="exportBtn" class="btn"><i data-lucide="download" class="ic"></i>احفظ نسخة</button>
+          <button id="restoreBtn" class="btn"><i data-lucide="upload" class="ic"></i>استرجع نسخة</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden">
+          <button id="importBtn" class="btn"><i data-lucide="clipboard-paste" class="ic"></i>لصق رمز من Claude/ChatGPT</button>
+        </div>
+        <div id="importBox" class="hidden"><textarea id="importText" style="min-height:80px;margin-top:8px" placeholder="الصق الرمز الذي يبدأ بـ MAQIL1:"></textarea>
+          <button id="importDo" class="btn primary" style="margin-top:6px;width:100%">أضف إلى أفكاري</button></div>
+        <span id="libStatus" class="status" style="font-size:12px"></span>
+      </details>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main><div class="page">
+    <div id="needKey" class="warn hidden">قبل البداية: افتح <b><i data-lucide="settings" class="ic"></i>الإعدادات</b> وضع مفتاحاً مجانياً (دقيقتان، والطريقة مشروحة هناك).</div>
+
+    <section id="start">
+      <div class="hero-head">
+        <h2 class="display"><span>من كلام المقيل</span> <span class="grad">إلى خطة تُنفَّذ</span></h2>
+        <p class="lead2">قل فكرتك بصوتك ولهجتك، وخذ نقداً صادقاً بمعايير عالمية، ونقاشاً ردّاً بردّ، وأول خطوة تبدأ بها اليوم.</p>
+        <p class="trust" id="trustLine"></p>
+      </div>
+      <div class="hero">
+        <div class="card primary">
+          <h2>ما فكرتك؟</h2>
+          <p class="lead">احكِها كما تحكيها في المجلس، بصوتك أو بالكتابة.</p>
+          <ol class="journey" id="jStart" aria-label="خطوات التجربة"></ol>
+          <div class="cbox" id="cbStart">
+            <textarea id="text" rows="3" aria-label="فكرتك" name="idea" autocomplete="off" data-autodir placeholder="مثال: أبي أسوي خدمة توصيل غداء للموظفين في الحي… المشكلة إن… والزبون هو…"></textarea>
+            <div class="cbar"><span class="status cnote" id="langNote"></span>
+              <div class="cact"><button id="rec" class="btn icon mic" type="button" aria-label="تكلّم بدل الكتابة" title="تكلّم بدل الكتابة"><i data-lucide='mic' class='ic'></i></button>
+              <button id="run" class="btn primary send-pill" type="button"><span>انقدها وخطّط لي</span><i data-lucide='arrow-up' class='ic'></i></button></div></div>
+          </div>
+          <span id="status" class="status live-status" role="status" aria-live="polite"></span>
+          <p class="qlow hidden" id="qlowStart"></p>
+          <div class="examples"><span class="status">جرّب مثالاً:</span><div id="exList" class="ex-list"></div></div>
+          <label class="share-row"><input type="checkbox" class="switch share-sw" id="share" role="switch" checked><span class="txt">شارك فكرتي لتحسين مقيل<small>بدون اسمك. أوقفها متى شئت من هنا أو من السجل الجانبي.</small></span></label>
+        </div>
+        <div class="card">
+          <h2>كيف يعمل مقيل؟</h2>
+          <div class="steps">
+            <div class="step"><i>١</i><div><b>تقول فكرتك</b><span>بصوتك ولهجتك، كما تقولها لصاحبك.</span></div></div>
+            <div class="step"><i>٢</i><div><b>ينقدها بصدق</b><span>درجات واضحة ومحامي شيطان لا يجامل.</span></div></div>
+            <div class="step"><i>٣</i><div><b>تدافع عنها</b><span>نقاش ردّ بردّ، وفكرتك تتوضّح وتتحدّث درجاتها.</span></div></div>
+            <div class="step"><i>٤</i><div><b>تبدأ اليوم</b><span>خطوة خلال ساعة، وخطة أسبوع، ومتابعة.</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <section class="card">
+          <h2><i data-lucide="rocket" class="ic"></i>قريباً <span class="badge">قيد البناء</span></h2>
+          <div class="soon-grid">
+            <div><b><i data-lucide="alarm-clock" class="ic"></i>تذكير بخطوتك</b><span>في تقويم Google أو عبر Gemini.</span></div>
+            <div><b><i data-lucide="key-round" class="ic"></i>دخول بضغطة</b><span>مفتاح خاص لك عبر OpenRouter أو Google.</span></div>
+            <div><b><i data-lucide="message-circle" class="ic"></i>مقيل في واتساب</b><span>فكرتك برسالة صوتية.</span></div>
+            <div><b><i data-lucide="users" class="ic"></i>جلسة جماعية</b><span>أفكار كل متكلم باسمه.</span></div>
+            <div><b><i data-lucide="file-down" class="ic"></i>خطة PDF</b><span>لشريك أو جهة دعم.</span></div>
+            <div><b><i data-lucide="clipboard-list" class="ic"></i>استبيان العملاء</b><span>«اسأل ٣ أشخاص» برابط.</span></div>
+            <div><b><i data-lucide="target" class="ic"></i>فرص تناسبك</b><span>منح وحاضنات ومسابقات.</span></div>
+            <div><b><i data-lucide="wifi-low" class="ic"></i>إنترنت ضعيف</b><span>تسجّل الآن وتُرسل لاحقاً.</span></div>
+          </div>
+        </section>
+        <section class="card">
+          <h2><i data-lucide="plug" class="ic"></i>مقيل داخل Claude أو ChatGPT</h2>
+          <p class="sub">أضفه مرة واحدة فيعمل بطريقة مقيل باشتراكك أنت.</p>
+          <div class="row" style="margin-top:0"><code id="mcpUrl" style="direction:ltr;font-size:13px">https://maqil.vercel.app/mcp</code><button id="copyMcp" class="btn">انسخ الرابط</button></div>
+          <details style="margin-top:10px"><summary>الخطوات</summary>
+            <h3>في Claude</h3><ol class="steps-ui">
+              <li>افتح <a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener"><kbd class="ui">Settings</kbd> ← <kbd class="ui">Connectors</kbd></a></li>
+              <li>اضغط <kbd class="ui">Add custom connector</kbd></li>
+              <li>اكتب الاسم «مقيل» والصق الرابط، ثم اضغط <kbd class="ui">Add</kbd></li>
+              <li>اكتب في المحادثة: «انقد فكرتي بطريقة مقيل: …»</li></ol>
+            <h3>في ChatGPT</h3><ol class="steps-ui">
+              <li>افتح <kbd class="ui">Settings</kbd> ← <kbd class="ui">Apps &amp; Connectors</kbd> ← <kbd class="ui">Advanced</kbd></li>
+              <li>فعّل <kbd class="ui">Developer mode</kbd></li>
+              <li>اضغط <kbd class="ui">Create</kbd>، واكتب «مقيل»، والصق الرابط</li>
+              <li>اختر <kbd class="ui">No authentication</kbd></li></ol>
+            <p class="status">في نهاية كل نقد هناك تأخذ رمزاً يبدأ بـ <code>MAQIL1:</code>، الصقه من «لصق رمز» في السجل.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section id="work" class="hidden"></section>
+    <p class="foot">مقيل · نموذج أولي لهاكاثون شِراع 2026 · <span class="ver" dir="ltr">v0.10.2</span></p>
+  </div></main>
+</div>
+
+<button id="nudge" class="nudge" type="button"><span class="arr">↓</span><span id="nudgeTxt"></span></button>
+
+<dialog id="guideDlg"><div class="dlg" id="guideHost"></div></dialog>
+<dialog id="rateDlg" aria-label="قيّم مقيل"><div class="dlg" id="rateHost"></div></dialog>
+<dialog id="settings"><div class="dlg">
+  <div class="dlg-head"><h2 style="margin:0"><i data-lucide="settings" class="ic"></i>الإعدادات</h2><button id="closeSettings" class="btn icon" aria-label="إغلاق">✕</button></div>
+  <div id="serverOk" class="ok-banner hidden"><i data-lucide="circle-check" class="ic"></i><b>لا تحتاج شيئاً هنا:</b> مقيل يعمل الآن بدون مفتاح. هذه الإعدادات اختيارية لمن يريد نموذجاً معيّناً أو حدوداً أوسع.</div>
+  <div class="sec">
+    <h3>١. مفتاحك الخاص <span class="status">(اختياري)</span></h3>
+    <p id="keyNote" class="status" style="margin:0 0 6px">يُحفظ <b>في متصفحك فقط</b>، ويُرسل مع كل طلب إلى المزوّد مباشرة دون أن يُخزَّن عندنا.</p>
+    <label for="provider">المزوّد</label>
+    <select id="provider" style="width:100%">
+      <option value="gemini">Google Gemini — مجاني، الأفضل بالعربية</option>
+      <option value="openrouter">OpenRouter — نماذج مجانية متعددة</option>
+      <option value="groq">Groq — مجاني وسريع، ومفتاحه يحوّل الصوت أيضاً</option>
+      <option value="deepseek">DeepSeek — مدفوع ورخيص جداً</option>
+      <option value="openai">OpenAI (API) — مدفوع</option>
+    </select>
+    <div id="guide" class="guide"></div>
+    <label for="key">المفتاح (API Key)</label>
+    <input id="key" type="password" autocomplete="off" placeholder="اتركه فارغاً لاستعمال مفتاح مقيل">
+    <label for="model">النموذج</label>
+    <input id="model" list="models" placeholder="اتركه فارغاً للافتراضي"><datalist id="models"></datalist>
+  </div>
+  <div class="sec">
+    <h3>٢. تحويل صوتك إلى نص</h3>
+    <div class="seg">
+      <label><input type="radio" name="stt" value="cloud" checked> عبر الإنترنت (لأي جهاز)</label>
+      <label id="localOpt"><input type="radio" name="stt" value="local"> على جهازي (يحتاج كرت شاشة)</label>
+    </div>
+    <div id="sttKeyBox">
+      <label for="sttKey">مفتاح Groq للصوت (اختياري)</label>
+      <input id="sttKey" type="password" autocomplete="off" placeholder="اختياري: الصوت يعمل بدونه">
+      <div class="guide"><ol class="steps-ui"><li>افتح <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></li><li>سجّل الدخول بحساب Google</li><li>اضغط <kbd class="ui">Create API Key</kbd> وانسخه هنا</li></ol></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>٣. الخصوصية</h3>
+    <label class="consent" style="margin:0"><input type="checkbox" class="share-sw" id="share2" checked> <span>شارك أفكاري ونقاشي مع فريق مقيل لتحسينه (بدون اسم). الأفكار تبقى أيضاً في متصفحك.</span></label>
+  </div>
+  <details class="sec"><summary>أيّ خيار أفضل لي؟</summary>
+  <table>
+    <tr><th>الخيار</th><th>التكلفة</th><th>ملاحظات</th></tr>
+    <tr><td>Gemini</td><td>مجاني بحدود يومية</td><td>عربي ممتاز؛ الأنسب للبداية.</td></tr>
+    <tr><td>OpenRouter</td><td>مجاني</td><td>النماذج المنتهية بـ<code>:free</code> فقط.</td></tr>
+    <tr><td>Groq</td><td>مجاني بحدود</td><td>سريع، ومفتاح واحد للنص والصوت.</td></tr>
+    <tr><td>DeepSeek / OpenAI</td><td>مدفوع بالاستهلاك</td><td>جودة أعلى وحدود أوسع.</td></tr>
+    <tr><td>اشتراك ChatGPT أو Claude</td><td>—</td><td>استعمل «مقيل داخل Claude أو ChatGPT».</td></tr>
+  </table></details>
+  <div class="row"><button id="saveSettings" class="btn primary">احفظ</button><span id="setStatus" class="status"></span></div>
+</div></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const ic=n=>`<i data-lucide="${n}" class="ic"></i>`;
+// أيقونات Lucide: تُرسم عند التحميل وبعد كل تحديث للصفحة
+// مهم: نرسم فقط عناصر <i> الجديدة، ونزيل الوسم من الـsvg الناتج — وإلا تُعاد رسم الأيقونات كل إطار فتضيع نقرات الأزرار
+let icRaf=0;const drawIcons=()=>{if(icRaf)return;icRaf=requestAnimationFrame(()=>{icRaf=0;if(!window.lucide||!document.querySelector("i[data-lucide]"))return;
+  window.lucide.createIcons({attrs:{"stroke-width":1.9}});document.querySelectorAll("svg[data-lucide]").forEach(s=>s.removeAttribute("data-lucide"))})};
+new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&(n.matches?.("i[data-lucide]")||n.querySelector?.("i[data-lucide]")))))drawIcons()}).observe(document.documentElement,{childList:true,subtree:true});
+window.addEventListener("load",drawIcons);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let LABELS={},META={},cur=null;
+const store={get(k){try{return localStorage.getItem("maqil."+k)||""}catch(e){return ""}},set(k,v){try{localStorage.setItem("maqil."+k,v)}catch(e){}}};
+const CID=store.get("cid")||(()=>{const v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));store.set("cid",v);return v})();
+
+// ===== v0.4: لغة الواجهة حسب المتصفح (عربي ← فصحى، غيره ← إنجليزية) =====
+// الإندونيسية v0.16: قاموس من الإنجليزية إليها؛ الواجهة LTR مثل الإنجليزية
+const ID={"(optional)":"(opsional)",", paste it via “Paste a code” in the history.":", tempel lewat “Tempel kode” di riwayat.",", sent with each request straight to the provider and never stored by us.":", dikirim bersama tiap permintaan langsung ke penyedia dan tidak pernah kami simpan.",", type “Maqil”, and paste the link":", ketik “Maqil”, lalu tempel tautannya",". Then: “Critique my idea the Maqil way: …”.":". Lalu: “Kritik ideku dengan cara Maqil: …”.","1. Your own key":"1. Kunci milikmu sendiri","2. Voice to text":"2. Suara ke teks","3. Privacy":"3. Privasi","<b>Free</b> · no account, no email · critique in about 30 seconds":"<b>Gratis</b> · tanpa akun, tanpa email · kritik dalam sekitar 30 detik","<i data-lucide='pen-line' class='ic'></i>Maqil is writing…":"<i data-lucide='pen-line' class='ic'></i>Maqil sedang menulis…","A back-and-forth debate; your idea gets sharper and its scores update.":"Debat bolak-balik; idemu makin tajam dan skornya ikut diperbarui.","A real project idea in two sentences or more, or press the mic and speak.":"Ide proyek nyata dalam dua kalimat atau lebih, atau tekan mikrofon dan bicara.","A short tour that teaches you while you actually try your idea, step by step (2 minutes).":"Tur singkat yang mengajarimu sambil benar-benar mencoba idemu, langkah demi langkah (2 menit).","A step within an hour, a week plan, and follow-up.":"Satu langkah dalam satu jam, rencana seminggu, dan tindak lanjut.","AI idea advisor":"Penasihat ide AI","About “":"Tentang “","Above this button are the strongest objections. Press it to answer them.":"Di atas tombol ini ada keberatan terkuat. Tekan untuk menjawabnya.","Accent color":"Warna aksen","Add it once and it works the Maqil way with your own subscription.":"Tambahkan sekali, dan ia bekerja dengan cara Maqil memakai langgananmu sendiri.","Add to my ideas":"Tambahkan ke ideku","Allow microphone access from the address bar.":"Izinkan akses mikrofon dari bilah alamat.","Answer an objection":"Jawab keberatan","Answer one objection":"Jawab satu keberatan","Answer the objections":"Jawab keberatannya","Anything annoying or unclear? (optional)":"Ada yang mengganggu atau kurang jelas? (opsional)","Arabic dialect":"Dialek Arab","Ask 3 real people":"Tanya 3 orang sungguhan","At the end of each critique there you get a code starting with":"Di akhir setiap kritik di sana kamu dapat kode yang diawali","Auto":"Otomatis","Back":"Kembali","Before you start: open":"Sebelum mulai: buka","Cancel":"Batal","ChatGPT or Claude subscription":"Langganan ChatGPT atau Claude","Check the text and edit if needed.":"Periksa teksnya dan ubah jika perlu.","Choose":"Pilih","Clear scores and a devil's advocate that doesn't flatter.":"Skor yang jelas dan pembela iblis yang tidak memuji-muji.","Close":"Tutup","Close the tour":"Tutup tur","Close variations of your idea":"Variasi dekat dari idemu","Coming soon":"Segera hadir","Convinced":"Yakin","Copy it and paste it below":"Salin lalu tempel di bawah","Copy it and paste it below. Free only with models ending in":"Salin lalu tempel di bawah. Gratis hanya untuk model yang berakhiran","Copy it and paste it below. The same key also transcribes your voice":"Salin lalu tempel di bawah. Kunci yang sama juga menyalin suaramu","Copy it manually":"Salin manual","Copy link":"Salin tautan","Copy the key and paste it below":"Salin kuncinya lalu tempel di bawah","Cost":"Biaya","Cost:":"Biaya:","Couldn't access the mic: ":"Tidak bisa mengakses mikrofon: ","Couldn't save in this browser (private mode?)":"Tidak bisa menyimpan di browser ini (mode pribadi?)","Couldn't transcribe: ":"Tidak bisa menyalin suara: ","Create a key (separate from ChatGPT Plus; needs credit)":"Buat kunci (terpisah dari ChatGPT Plus; perlu saldo)","Create a key and top up a small balance":"Buat kunci dan isi sedikit saldo","Critique it & plan for me":"Kritik & buat rencana","Customer clarity":"Kejelasan pelanggan","Customer survey":"Survei pelanggan","Customer: ":"Pelanggan: ","Dark":"Gelap","Debate and defend your idea":"Debat dan pertahankan idemu","Debate replies":"Balasan debat","DeepSeek — paid, very cheap":"DeepSeek — berbayar, sangat murah","Default: ":"Bawaan: ","Defend your idea":"Pertahankan idemu","Describe your idea in at least two sentences.":"Ceritakan idemu minimal dalam dua kalimat.","Devil's advocate":"Pembela iblis","Do this step to continue":"Lakukan langkah ini untuk lanjut","Done":"Selesai","Each speaker's ideas by name.":"Ide setiap pembicara sesuai namanya.","Early viability":"Kelayakan awal","Early viability = the average of the five scores, equal weights (each out of 5)":"Kelayakan awal = rata-rata lima skor, bobot sama (masing-masing dari 5)","Edit my original text":"Ubah teks asliku","Enable":"Aktifkan","Error ":"Kesalahan ","Example: I want to start a lunch delivery for office workers in my area… the problem is… the customer is…":"Contoh: aku mau buka jasa antar makan siang untuk karyawan di sekitar rumah… masalahnya… pelanggannya…","Excellent Arabic; best to start with.":"Bahasa Arabnya sangat bagus; paling cocok untuk mulai.","Export PDF":"Ekspor PDF","Fast replies now. Press to let Maqil think deeper.":"Balasan cepat sekarang. Tekan agar Maqil berpikir lebih dalam.","Fast; one key for text and voice.":"Cepat; satu kunci untuk teks dan suara.","First time here?":"Pertama kali di sini?","For a partner or funder.":"Untuk mitra atau pemberi dana.","Free":"Gratis","Free with daily limits":"Gratis dengan batas harian","Free with limits":"Gratis dengan batas","Free · resets daily · per browser":"Gratis · direset setiap hari · per browser","From":"Dari","From casual talk":"Dari obrolan santai","From chat to a plan you can act on":"Dari obrolan ke rencana yang bisa dijalankan","Get the critique":"Dapatkan kritik","Google Gemini — free, best for Arabic":"Google Gemini — gratis, terbaik untuk bahasa Arab","Grants, incubators and competitions.":"Hibah, inkubator, dan kompetisi.","Great! Add a line why (optional), then press “Send my rating”.":"Mantap! Tambahkan satu kalimat alasannya (opsional), lalu tekan “Kirim penilaianku”.","Groq key for voice (free)":"Kunci Groq untuk suara (gratis)","Groq key for voice (optional)":"Kunci Groq untuk suara (opsional)","Groq — free & fast, its key also transcribes voice":"Groq — gratis & cepat, kuncinya juga menyalin suara","Group session":"Sesi kelompok","Hard":"Sulit","Higher quality, higher limits.":"Kualitas lebih tinggi, batas lebih besar.","How do I use Maqil?":"Bagaimana cara memakai Maqil?","How does Maqil work?":"Bagaimana Maqil bekerja?","How easy was it?":"Seberapa mudah?","How is it scored?":"Bagaimana cara menilainya?","How to use Maqil":"Cara memakai Maqil","How useful was Maqil?":"Seberapa berguna Maqil?","I edited my original idea text. Re-read it and update the clarified idea and scores if needed.":"Aku mengubah teks ide asliku. Baca ulang dan perbarui ide yang diperjelas serta skornya jika perlu.","I read your idea. Here are my strongest objections — reply to any of them:":"Aku sudah membaca idemu. Ini keberatan terkuatku — balas yang mana saja:","Idea already exists.":"Ide sudah ada.","Idea history":"Riwayat ide","Ideas are saved in this browser. Save a copy to move them to another device.":"Ide tersimpan di browser ini. Simpan salinan untuk memindahkannya ke perangkat lain.","In ChatGPT":"Di ChatGPT","In Claude":"Di Claude","In Google Calendar or via Gemini.":"Di Google Calendar atau lewat Gemini.","In progress":"Sedang dibuat","In the chat, write: “Critique my idea the Maqil way: …”":"Di obrolan, tulis: “Kritik ideku dengan cara Maqil: …”","In your own voice and words, like telling a friend.":"Dengan suara dan kata-katamu sendiri, seperti cerita ke teman.","Invalid code; copy all of it (starts with MAQIL1:).":"Kode tidak valid; salin semuanya (diawali MAQIL1:).","Invalid file.":"File tidak valid.","It critiques honestly":"Ia mengkritik dengan jujur","Key (API Key)":"Kunci (API Key)","Later":"Nanti","Leave empty for default":"Kosongkan untuk bawaan","Leave empty to use Maqil's key":"Kosongkan untuk memakai kunci Maqil","Left for you today":"Sisa untukmu hari ini","Light":"Terang","Listening… speak and the text appears here; press the square to stop.":"Mendengarkan… bicaralah dan teksnya muncul di sini; tekan kotak untuk berhenti.","Log my progress":"Catat kemajuanku","Low-cost start":"Mulai dengan biaya rendah","Maqil inside Claude or ChatGPT":"Maqil di dalam Claude atau ChatGPT","Maqil is reading your idea…":"Maqil sedang membaca idemu…","Maqil is writing now; you'll move to the result automatically.":"Maqil sedang menulis; kamu akan pindah ke hasilnya otomatis.","Maqil on WhatsApp":"Maqil di WhatsApp","Maqil reads your idea and writes the critique in about 30 seconds.":"Maqil membaca idemu dan menulis kritiknya dalam sekitar 30 detik.","Maqil takes its time (slower, more careful). Press for fast replies.":"Maqil berpikir lebih lama (lebih lambat, lebih teliti). Tekan untuk balasan cepat.","Maqil works without a key. These settings are optional, for a specific model or higher limits.":"Maqil bisa dipakai tanpa kunci. Pengaturan ini opsional, untuk model tertentu atau batas lebih besar.","Maqil · prototype for the Shiraa 2026 hackathon":"Maqil · prototipe untuk hackathon Shiraa 2026","Maqil · prototype for the Shiraa 2026 hackathon ·":"Maqil · prototipe untuk hackathon Shiraa 2026 ·","Minimise":"Perkecil","Models ending in":"Model yang berakhiran","Name it “Maqil”, paste the link →":"Beri nama “Maqil”, tempel tautannya →","New ideas":"Ide baru","Next":"Lanjut","No ideas left today · resets tomorrow":"Jatah ide hari ini habis · direset besok","No ideas to save yet.":"Belum ada ide untuk disimpan.","No ideas yet. Write your first idea and it will appear here.":"Belum ada ide. Tulis ide pertamamu dan ia akan muncul di sini.","No internet connection.":"Tidak ada koneksi internet.","No name attached. Turn it off anytime here or in the history panel.":"Tanpa nama. Matikan kapan saja di sini atau di panel riwayat.","No replies left today · resets tomorrow":"Jatah balasan hari ini habis · direset besok","No risks recorded.":"Tidak ada risiko tercatat.","No thanks":"Tidak, terima kasih","Not convinced":"Belum yakin","Not needed if you chose Groq above":"Tidak perlu jika kamu memilih Groq di atas","Notes":"Catatan","Nothing needed here:":"Tidak perlu apa-apa di sini:","Objections":"Keberatan","On my device (needs a GPU)":"Di perangkatku (perlu GPU)","One-click sign-in":"Masuk sekali klik","Online (any device)":"Online (perangkat apa saja)","Open":"Buka","OpenAI (API) — paid":"OpenAI (API) — berbayar","OpenRouter — many free models":"OpenRouter — banyak model gratis","Opportunities for you":"Peluang untukmu","Option":"Pilihan","Optional: voice works without it":"Opsional: suara tetap jalan tanpanya","PDF plan":"Rencana PDF","Partly convinced":"Agak yakin","Paste a code from Claude/ChatGPT":"Tempel kode dari Claude/ChatGPT","Paste the code that starts with MAQIL1:":"Tempel kode yang diawali MAQIL1:","Pay as you go":"Bayar sesuai pemakaian","Pick stars or write a note.":"Pilih bintang atau tulis catatan.","Pick the stars, add a line if you like, then send. We read every note.":"Pilih bintang, tambahkan satu kalimat kalau mau, lalu kirim. Kami membaca setiap catatan.","Press":"Tekan","Press “Critique it & plan for me”":"Tekan “Kritik & buat rencana”","Press “Critique it & plan for me” and wait about 30 seconds.":"Tekan “Kritik & buat rencana” dan tunggu sekitar 30 detik.","Probability × impact":"Peluang × dampak","Problem clarity":"Kejelasan masalah","Problem: ":"Masalah: ","Provider":"Penyedia","Question":"Pertanyaan","Questions you must answer":"Pertanyaan yang harus kamu jawab","Rate Maqil":"Nilai Maqil","Rate Maqil in the window that appears.":"Nilai Maqil di jendela yang muncul.","Rating out of 5":"Penilaian dari 5","Read Maqil's reply and keep debating as you like. A short rating window will appear soon.":"Baca balasan Maqil dan lanjutkan debat sesukamu. Sebentar lagi muncul jendela penilaian singkat.","Read the devil's advocate objections, then press “Answer the objections”.":"Baca keberatan pembela iblis, lalu tekan “Jawab keberatannya”.","Read your score and “Your step today” in the blue box.":"Lihat skormu dan “Langkahmu hari ini” di kotak biru.","Record now, send later.":"Rekam sekarang, kirim nanti.","Record your voice":"Rekam suaramu","Recording… speak, then press the square; the text appears a few seconds later.":"Merekam… bicaralah, lalu tekan kotak; teksnya muncul beberapa detik kemudian.","Remind me":"Ingatkan aku","Reply language":"Bahasa balasan","Reply language & dialect":"Bahasa & dialek balasan","Reply to Maqil as you would in a real conversation. Strong arguments update your idea and scores; claims without evidence change nothing.":"Balas Maqil seperti di obrolan sungguhan. Argumen kuat memperbarui ide dan skormu; klaim tanpa bukti tidak mengubah apa pun.","Restore a copy":"Pulihkan salinan","Risks":"Risiko","Rounds":"Ronde","Save":"Simpan","Save & move my ideas":"Simpan & pindahkan ideku","Save & re-analyze":"Simpan & analisis ulang","Save a copy":"Simpan salinan","Say it the way you'd tell a friend — by voice or in writing.":"Ceritakan seperti kamu cerita ke teman — dengan suara atau tulisan.","Say your idea in your own words, get honest critique against global frameworks, debate it back and forth, and leave with a first step for today.":"Ceritakan idemu dengan kata-katamu sendiri, dapatkan kritik jujur dengan kerangka global, debatkan bolak-balik, dan pulang dengan langkah pertama untuk hari ini.","Score trend":"Tren skor","Send":"Kirim","Send my rating":"Kirim penilaianku","Send your reply; a strong argument raises your scores and updates your idea.":"Kirim balasanmu; argumen yang kuat menaikkan skor dan memperbarui idemu.","Sending your rating":"Mengirim penilaianmu","Settings":"Pengaturan","Settings → Apps & Connectors → Advanced → enable":"Settings → Apps & Connectors → Advanced → aktifkan","Share my idea and debate with the Maqil team to improve it (no name). You can turn this off.":"Bagikan ide dan debatku ke tim Maqil untuk perbaikan (tanpa nama). Bisa kamu matikan.","Share my idea to improve Maqil":"Bagikan ideku untuk memperbaiki Maqil","Share my ideas and debates with the Maqil team to improve it (no name). Ideas also stay in your browser.":"Bagikan ide dan debatku ke tim Maqil untuk perbaikan (tanpa nama). Ide juga tetap ada di browsermu.","Sharing off: your next ideas stay in your browser only. What you shared before is stored without your name; to remove it, tell us in the feedback box.":"Berbagi mati: ide berikutnya hanya ada di browsermu. Yang sudah kamu bagikan tersimpan tanpa nama; untuk menghapusnya, beri tahu kami di kotak penilaian.","Show or hide history":"Tampilkan atau sembunyikan riwayat","Sign in with your Google account":"Masuk dengan akun Google","Since start":"Sejak awal","Skip to writing your idea":"Langsung tulis idemu","Smallest version & cost":"Versi terkecil & biaya","Smallest version:":"Versi terkecil:","Speak instead of typing":"Bicara, bukan mengetik","Start":"Mulai","Start here":"Mulai di sini","Start the interactive tour":"Mulai tur interaktif","Start the tour":"Mulai tur","Step reminder":"Pengingat langkah","Steps":"Langkah","Stop dictation":"Hentikan dikte","Stored":"Tersimpan","Strongest point:":"Poin terkuat:","The connection dropped before the reply finished. Please try again.":"Koneksi terputus sebelum balasan selesai. Coba lagi.","The number is your idea's early viability; the blue box is a step you can take today within an hour.":"Angka itu kelayakan awal idemu; kotak biru adalah langkah yang bisa kamu lakukan hari ini dalam satu jam.","The strongest case against your idea. Answer it to make the idea stronger and raise your scores.":"Bantahan terkuat terhadap idemu. Jawablah agar idemu makin kuat dan skormu naik.","The strongest objections":"Keberatan terkuat","The “Think deeper” button in the reply box makes Maqil take its time (slower, more careful). Free daily limit: 8 ideas and 40 replies per browser. Your ideas are saved in your browser.":"Tombol “Pikir lebih dalam” di kotak balasan membuat Maqil berpikir lebih lama (lebih lambat, lebih teliti). Batas gratis harian: 8 ide dan 40 balasan per browser. Idemu tersimpan di browsermu.","Theme":"Tema","Theme: ":"Tema: ","Theme: auto":"Tema: otomatis","Think deeper":"Pikir lebih dalam","Thinking deeply":"Berpikir mendalam","This part appears after you send your idea.":"Bagian ini muncul setelah kamu mengirim idemu.","Tour":"Tur","Try an example:":"Coba contoh:","Turning your voice into text…":"Mengubah suaramu jadi teks…","Type here… e.g. I didn't get what the score means":"Ketik di sini… mis. aku tidak paham arti skornya","Type here… e.g. the objections felt real":"Ketik di sini… mis. keberatannya terasa nyata","Type the name “Maqil”, paste the link, then press":"Ketik nama “Maqil”, tempel tautannya, lalu tekan","Type your reply and send it. A strong argument raises your scores.":"Ketik balasanmu lalu kirim. Argumen yang kuat menaikkan skormu.","Uniqueness":"Keunikan","Unproven assumptions":"Asumsi yang belum terbukti","Update my rating":"Perbarui penilaianku","Use “Maqil inside Claude or ChatGPT”.":"Pakai “Maqil di dalam Claude atau ChatGPT”.","Very easy":"Sangat mudah","Viability":"Kelayakan","Wait a moment":"Tunggu sebentar","Was this useful? Rate it in 5 seconds":"Bermanfaat? Nilai dalam 5 detik","Weak internet":"Internet lemah","Week plan":"Rencana seminggu","Weekly follow-up":"Tindak lanjut mingguan","Well done, tour complete":"Mantap, tur selesai","What bothered you":"Yang mengganggumu","What did you like most? (optional)":"Apa yang paling kamu suka? (opsional)","What did you like?":"Apa yang kamu suka?","What have you done since last time? (honestly)":"Apa yang sudah kamu lakukan sejak terakhir? (jujur saja)","What you did since last time":"Yang kamu lakukan sejak terakhir","What you liked most":"Yang paling kamu suka","What's your idea?":"Apa idemu?","Where did you get stuck or confused?":"Di mana kamu bingung atau tersendat?","Which option is best for me?":"Pilihan mana yang terbaik untukku?","Who pays: ":"Siapa yang bayar: ","Willingness to pay":"Kesediaan membayar","Write a real project idea, or press the mic and speak.":"Tulis ide proyek nyata, atau tekan mikrofon dan bicara.","Write your idea":"Tulis idemu","Write your reply to Maqil…":"Tulis balasanmu untuk Maqil…","Write your reply… (Enter to send)":"Tulis balasanmu… (Enter untuk kirim)","Writing":"Menulis","You defend it":"Kamu mempertahankannya","You edited your original text; Maqil is re-reading it":"Kamu mengubah teks aslimu; Maqil sedang membacanya ulang","You say your idea":"Ceritakan idemu","You start today":"Mulai hari ini","Your daily limit in the free trial":"Batas harianmu di uji coba gratis","Your idea":"Idemu","Your idea after the debate, updated by Maqil":"Idemu setelah debat, diperbarui oleh Maqil","Your idea as a voice note.":"Idemu lewat pesan suara.","Your idea was updated":"Idemu sudah diperbarui","Your idea, clarified":"Idemu, diperjelas","Your own key via OpenRouter or Google.":"Kunci milikmu lewat OpenRouter atau Google.","Your reply to Maqil":"Balasanmu untuk Maqil","Your score and your step today":"Skormu dan langkahmu hari ini","Your score trend appears here after each debate round.":"Tren skormu muncul di sini setelah tiap ronde debat.","Your score trend will appear here after each debate round.":"Tren skormu akan muncul di sini setelah tiap ronde debat.","Your step today":"Langkahmu hari ini","Your step today (within an hour)":"Langkahmu hari ini (dalam satu jam)","after you act on your step":"setelah kamu menjalankan langkahmu","and add a free key (2 minutes, explained there).":"dan tambahkan kunci gratis (2 menit, dijelaskan di sana).","and copy it here":"dan salin ke sini","debate rounds":"ronde debat","in your browser only":"hanya di browsermu","of":"dari","of 5":"dari 5","only":"saja","only.":"saja.","optional":"opsional","s":"d","to a plan you act on":"ke rencana yang bisa dijalankan","“Ask 3 people” as a link.":"“Tanya 3 orang” lewat tautan.","→ “Maqil” → paste the link → No authentication.":"→ “Maqil” → tempel tautannya → No authentication.","✓ Copied":"✓ Tersalin","✓ Idea added.":"✓ Ide ditambahkan.","✓ Rating received, thank you ":"✓ Penilaian diterima, terima kasih ","✓ Saved":"✓ Tersimpan","✓ Sharing on: your next ideas reach the team without your name.":"✓ Berbagi aktif: ide berikutnya sampai ke tim tanpa namamu.","＋ New idea":"＋ Ide baru","Connecting to the advisor":"Menghubungkan ke penasihat","Understanding your idea":"Memahami idemu","Critiquing it honestly and scoring it":"Mengkritik dengan jujur dan memberi skor","Writing your week plan and first step":"Menulis rencana seminggu dan langkah pertama","Service is a bit busy, trying another route":"Layanan agak sibuk, mencoba jalur lain","Still working, thanks for your patience":"Masih bekerja, terima kasih sudah sabar","Maqil is reading your reply":"Maqil sedang membaca balasanmu","Weighing your argument":"Menimbang argumenmu","Updating your idea and scores":"Memperbarui ide dan skormu","Reviewing your progress":"Meninjau kemajuanmu","Writing your next step":"Menulis langkah berikutnya","A coffee cart at my university that sells cheap Arabic coffee between lectures.":"Gerobak kopi di kampusku yang menjual kopi Arab murah di sela kuliah.","A weekend repair cafe where IT students fix their classmates' phones and laptops for a small fee.":"Bengkel servis akhir pekan tempat mahasiswa IT memperbaiki HP dan laptop teman dengan biaya kecil.","An app that matches students who want to practice languages with native speakers on campus.":"Aplikasi yang mempertemukan mahasiswa yang ingin latihan bahasa dengan penutur asli di kampus.","1 vague, generic problem · 3 clear but no evidence it is frequent or painful · 5 specific, frequent, painful, with evidence":"1 masalah samar dan umum · 3 jelas tapi tanpa bukti sering terjadi atau menyakitkan · 5 spesifik, sering, menyakitkan, dengan bukti","1 “everyone” · 3 a clear segment · 5 specific people you can reach this week":"1 “semua orang” · 3 segmen yang jelas · 5 orang tertentu yang bisa kamu temui minggu ini","1 nobody pays for anything similar · 3 they pay for an alternative · 5 evidence of payment or real commitment (past behaviour, not promises)":"1 tidak ada yang membayar untuk hal serupa · 3 mereka membayar alternatif · 5 bukti pembayaran atau komitmen nyata (perilaku lalu, bukan janji)","1 needs big funding before any test · 3 can test with little money · 5 testable this week with almost no money":"1 butuh dana besar sebelum diuji · 3 bisa diuji dengan sedikit uang · 5 bisa diuji minggu ini hampir tanpa uang","1 a copy of what exists · 3 a small improvement · 5 a clear difference that makes customers switch":"1 tiruan yang sudah ada · 3 perbaikan kecil · 5 perbedaan jelas yang membuat pelanggan pindah","auto":"otomatis","light":"terang","dark":"gelap","Maqil — from chat to a plan":"Maqil — dari obrolan ke rencana"};
+const UI=(u=>u==="ar"||u==="en"||u==="id"?u:null)(store.get("ui"))||((l=>l.startsWith("ar")?"ar":l.startsWith("id")?"id":"en")((navigator.language||"en").toLowerCase()));
+const EN_UI=UI!=="ar",ID_UI=UI==="id",T=x=>ID_UI&&typeof x==="string"?(ID[x]??x):x,L=(ar,en,id)=>!EN_UI?ar:ID_UI?(id??ID[en]??en):en;
+document.documentElement.lang=UI;document.documentElement.dir=EN_UI?"ltr":"rtl";document.body?document.body.classList.toggle("en",EN_UI):document.addEventListener("DOMContentLoaded",()=>document.body.classList.toggle("en",EN_UI));
+const EN={
+"اختياري: الصوت يعمل بدونه":"Optional: voice works without it","مفتاح Groq للصوت (اختياري)":"Groq key for voice (optional)",
+"تكلّم بدل الكتابة":"Speak instead of typing","ابدأ من هنا":"Start here","اكتب الاسم «مقيل» والصق الرابط، ثم اضغط":"Type the name “Maqil”, paste the link, then press","اكتب في المحادثة: «انقد فكرتي بطريقة مقيل: …»":"In the chat, write: “Critique my idea the Maqil way: …”","فعّل":"Enable","اضغط":"Press","اختر":"Choose","افتح":"Open","، واكتب «مقيل»، والصق الرابط":", type “Maqil”, and paste the link","سجّل الدخول بحساب Google":"Sign in with your Google account","انسخ المفتاح والصقه تحت":"Copy the key and paste it below","انسخه والصقه تحت":"Copy it and paste it below","وانسخه هنا":"and copy it here","أنشئ مفتاحاً واشحن رصيداً صغيراً":"Create a key and top up a small balance","انسخه والصقه تحت. مجاني مع النماذج المنتهية بـ":"Copy it and paste it below. Free only with models ending in","فقط":"only","انسخه والصقه تحت. نفس المفتاح يحوّل صوتك إلى نص":"Copy it and paste it below. The same key also transcribes your voice","أنشئ مفتاحاً (غير اشتراك ChatGPT Plus، ويحتاج رصيداً)":"Create a key (separate from ChatGPT Plus; needs credit)","ردّك على مقيل":"Your reply to Maqil","أرسل":"Send",
+
+"شارك فكرتي لتحسين مقيل":"Share my idea to improve Maqil","بدون اسمك. أوقفها متى شئت من هنا أو من السجل الجانبي.":"No name attached. Turn it off anytime here or in the history panel.","اكتب ردّك على مقيل…":"Write your reply to Maqil…",
+"تخطَّ إلى كتابة فكرتك":"Skip to writing your idea","فكرتك":"Your idea","ردّك على مقيل":"Your reply to Maqil","ماذا فعلت منذ آخر مرة":"What you did since last time","أكثر شيء أعجبك":"What you liked most","شيء ضايقك":"What bothered you",
+"أقوى ما يُقال ضد فكرتك. ردّ عليها لتقوّيها وترتفع درجاتك.":"The strongest case against your idea. Answer it to make the idea stronger and raise your scores.","ردّ على الاعتراضات":"Answer the objections",
+"الوضع":"Mode","لون الواجهة":"Accent color",
+"جرّب مثالاً:":"Try an example:",
+"مستشار أفكار بالذكاء الاصطناعي":"AI idea advisor","من كلام المقيل":"From casual talk","إلى خطة تُنفَّذ":"to a plan you act on",
+"قل فكرتك بصوتك ولهجتك، وخذ نقداً صادقاً بمعايير عالمية، ونقاشاً ردّاً بردّ، وأول خطوة تبدأ بها اليوم.":"Say your idea in your own words, get honest critique against global frameworks, debate it back and forth, and leave with a first step for today.",
+"إظهار السجل أو إخفاؤه":"Show or hide history",
+"م":"M","مقيل":"Maqil","من كلام المقيل إلى خطة تُنفَّذ":"From chat to a plan you can act on","سجل الأفكار":"Idea history",
+"حدّك اليومي في التجربة المجانية":"Your daily limit in the free trial","لغة الرد":"Reply language","لغة ولهجة الرد":"Reply language & dialect",
+"المظهر":"Theme","المظهر: تلقائي":"Theme: auto","الإعدادات":"Settings","الإعدادات":"Settings","إغلاق":"Close",
+"＋ فكرة جديدة":"＋ New idea","حفظ ونقل أفكاري":"Save & move my ideas","الأفكار محفوظة في هذا المتصفح. احفظ نسخة لتنقلها لجهاز آخر.":"Ideas are saved in this browser. Save a copy to move them to another device.",
+"احفظ نسخة":"Save a copy","استرجع نسخة":"Restore a copy","لصق رمز من Claude/ChatGPT":"Paste a code from Claude/ChatGPT",
+"الصق الرمز الذي يبدأ بـ MAQIL1:":"Paste the code that starts with MAQIL1:","أضف إلى أفكاري":"Add to my ideas",
+"قبل البداية: افتح":"Before you start: open","وضع مفتاحاً مجانياً (دقيقتان، والطريقة مشروحة هناك).":"and add a free key (2 minutes, explained there).",
+"ما فكرتك؟":"What's your idea?","احكِها كما تحكيها في المجلس، بصوتك أو بالكتابة.":"Say it the way you'd tell a friend — by voice or in writing.",
+"مثال: أبي أسوي خدمة توصيل غداء للموظفين في الحي… المشكلة إن… والزبون هو…":"Example: I want to start a lunch delivery for office workers in my area… the problem is… the customer is…",
+"سجّل بصوتك":"Record your voice","انقدها وخطّط لي":"Critique it & plan for me",
+"شارك فكرتي ونقاشي مع فريق مقيل لتحسينه (بدون اسمك). يمكنك إلغاؤها.":"Share my idea and debate with the Maqil team to improve it (no name). You can turn this off.",
+"كيف يعمل مقيل؟":"How does Maqil work?","تقول فكرتك":"You say your idea","بصوتك ولهجتك، كما تقولها لصاحبك.":"In your own voice and words, like telling a friend.",
+"ينقدها بصدق":"It critiques honestly","درجات واضحة ومحامي شيطان لا يجامل.":"Clear scores and a devil's advocate that doesn't flatter.",
+"تدافع عنها":"You defend it","نقاش ردّ بردّ، وفكرتك تتوضّح وتتحدّث درجاتها.":"A back-and-forth debate; your idea gets sharper and its scores update.",
+"تبدأ اليوم":"You start today","خطوة خلال ساعة، وخطة أسبوع، ومتابعة.":"A step within an hour, a week plan, and follow-up.",
+"١":"1","٢":"2","٣":"3","٤":"4",
+"مقيل داخل Claude أو ChatGPT":"Maqil inside Claude or ChatGPT","أضفه مرة واحدة فيعمل بطريقة مقيل باشتراكك أنت.":"Add it once and it works the Maqil way with your own subscription.",
+"انسخ الرابط":"Copy link","الخطوات":"Steps","في Claude":"In Claude","في ChatGPT":"In ChatGPT","الإعدادات ← Connectors":"Settings → Connectors",
+"الاسم «مقيل»، والصق الرابط ←":"Name it “Maqil”, paste the link →",". ثم: «انقد فكرتي بطريقة مقيل: …».":". Then: “Critique my idea the Maqil way: …”.",
+"الإعدادات ← Apps &amp; Connectors ← Advanced ← فعّل":"Settings → Apps & Connectors → Advanced → enable","الإعدادات ← Apps & Connectors ← Advanced ← فعّل":"Settings → Apps & Connectors → Advanced → enable",
+"← «مقيل» ← الصق الرابط ← No authentication.":"→ “Maqil” → paste the link → No authentication.",
+"في نهاية كل نقد هناك تأخذ رمزاً يبدأ بـ":"At the end of each critique there you get a code starting with","، الصقه من «لصق رمز» في السجل.":", paste it via “Paste a code” in the history.",
+"قريباً":"Coming soon","قريباً":"Coming soon","مقيل · نموذج أولي لهاكاثون شِراع 2026 ·":"Maqil · prototype for the Shiraa 2026 hackathon ·","قيد البناء":"In progress","تذكير بخطوتك":"Step reminder","في تقويم Google أو عبر Gemini.":"In Google Calendar or via Gemini.",
+"دخول بضغطة":"One-click sign-in","مفتاح خاص لك عبر OpenRouter أو Google.":"Your own key via OpenRouter or Google.","مقيل في واتساب":"Maqil on WhatsApp",
+"فكرتك برسالة صوتية.":"Your idea as a voice note.","جلسة جماعية":"Group session","أفكار كل متكلم باسمه.":"Each speaker's ideas by name.",
+"خطة PDF":"PDF plan","لشريك أو جهة دعم.":"For a partner or funder.","استبيان العملاء":"Customer survey","«اسأل ٣ أشخاص» برابط.":"“Ask 3 people” as a link.",
+"فرص تناسبك":"Opportunities for you","منح وحاضنات ومسابقات.":"Grants, incubators and competitions.","إنترنت ضعيف":"Weak internet","تسجّل الآن وتُرسل لاحقاً.":"Record now, send later.",
+"مقيل · نموذج أولي لهاكاثون شِراع 2026":"Maqil · prototype for the Shiraa 2026 hackathon",
+"فكرتك":"Your idea","الفكرة بعد النقاش، ويحدّثها مقيل":"Your idea after the debate, updated by Maqil","عدّل نصّي الأصلي":"Edit my original text",
+"صدّر PDF":"Export PDF","ذكّرني بخطوتي":"Remind me","دافع عن فكرتك":"Defend your idea",
+"ردّ على مقيل كما تردّ في المجلس. الحجة القوية تحدّث فكرتك ودرجاتها، والكلام بلا دليل لا يغيّر شيئاً.":"Reply to Maqil as you would in a real conversation. Strong arguments update your idea and scores; claims without evidence change nothing.",
+"اكتب ردّك… (Enter للإرسال)":"Write your reply… (Enter to send)","أرسل":"Send","خطة الأسبوع":"Week plan","اسأل ٣ أشخاص حقيقيين":"Ask 3 real people",
+"أصغر نسخة والتكلفة":"Smallest version & cost","أصغر نسخة:":"Smallest version:","التكلفة:":"Cost:","المخاطر":"Risks","لا مخاطر مسجّلة.":"No risks recorded.",
+"أسئلة يجب أن تجيب عنها":"Questions you must answer","افتراضات لم تثبت":"Unproven assumptions","تعديلات قريبة من فكرتك":"Close variations of your idea",
+"المتابعة الأسبوعية":"Weekly follow-up","ماذا فعلت منذ آخر مرة؟ (بصدق)":"What have you done since last time? (honestly)","سجّل تقدّمي":"Log my progress",
+"الجدوى":"Viability","الجدوى المبدئية":"Early viability","جولات":"Rounds","اعتراضات":"Objections","منذ البداية":"Since start","خطوتك اليوم (خلال ساعة)":"Your step today (within an hour)",
+"أقوى نقطة:":"Strongest point:","محامي الشيطان":"Devil's advocate","كم أفادك مقيل؟":"How useful was Maqil?",
+"أكثر شيء أعجبك؟ (اختياري)":"What did you like most? (optional)","شيء ضايقك أو ما فهمته؟ (اختياري)":"Anything annoying or unclear? (optional)","أرسل تقييمي":"Send my rating","حدّث تقييمي":"Update my rating",
+"الاحتمالية × الأثر":"Probability × impact","تطوّر الدرجة":"Score trend","سيظهر هنا خط تطوّر الدرجة مع كل جولة نقاش.":"Your score trend will appear here after each debate round.",
+"مقيل:":"Maqil:","قرأت فكرتك. هذي أقوى اعتراضاتي عليها، ردّ على أي واحد منها:":"I read your idea. Here are my strongest objections — reply to any of them:",
+"احفظ وأعد الفهم":"Save & re-analyze","إلغاء":"Cancel","لا أفكار بعد. اكتب فكرتك الأولى وستظهر هنا.":"No ideas yet. Write your first idea and it will appear here.",
+"لا تحتاج شيئاً هنا:":"Nothing needed here:","مقيل يعمل الآن بدون مفتاح. هذه الإعدادات اختيارية لمن يريد نموذجاً معيّناً أو حدوداً أوسع.":"Maqil works without a key. These settings are optional, for a specific model or higher limits.",
+"١. مفتاحك الخاص":"1. Your own key","(اختياري)":"(optional)","يُحفظ":"Stored","في متصفحك فقط":"in your browser only","، ويُرسل مع كل طلب إلى المزوّد مباشرة دون أن يُخزَّن عندنا.":", sent with each request straight to the provider and never stored by us.",
+"المزوّد":"Provider","المفتاح (API Key)":"Key (API Key)","اتركه فارغاً لاستعمال مفتاح مقيل":"Leave empty to use Maqil's key","النموذج":"Model","اتركه فارغاً للافتراضي":"Leave empty for default",
+"٢. تحويل صوتك إلى نص":"2. Voice to text","عبر الإنترنت (لأي جهاز)":"Online (any device)","على جهازي (يحتاج كرت شاشة)":"On my device (needs a GPU)","مفتاح Groq للصوت (مجاني)":"Groq key for voice (free)",
+"لا يلزم إن اخترت Groq فوق":"Not needed if you chose Groq above","٣. الخصوصية":"3. Privacy","شارك أفكاري ونقاشي مع فريق مقيل لتحسينه (بدون اسم). الأفكار تبقى أيضاً في متصفحك.":"Share my ideas and debates with the Maqil team to improve it (no name). Ideas also stay in your browser.",
+"أيّ خيار أفضل لي؟":"Which option is best for me?","الخيار":"Option","التكلفة":"Cost","ملاحظات":"Notes","مجاني بحدود يومية":"Free with daily limits","عربي ممتاز؛ الأنسب للبداية.":"Excellent Arabic; best to start with.",
+"مجاني":"Free","النماذج المنتهية بـ":"Models ending in","فقط.":"only.","مجاني بحدود":"Free with limits","سريع، ومفتاح واحد للنص والصوت.":"Fast; one key for text and voice.","مدفوع بالاستهلاك":"Pay as you go",
+"جودة أعلى وحدود أوسع.":"Higher quality, higher limits.","اشتراك ChatGPT أو Claude":"ChatGPT or Claude subscription","استعمل «مقيل داخل Claude أو ChatGPT».":"Use “Maqil inside Claude or ChatGPT”.","احفظ":"Save",
+"Google Gemini — مجاني، الأفضل بالعربية":"Google Gemini — free, best for Arabic","OpenRouter — نماذج مجانية متعددة":"OpenRouter — many free models","Groq — مجاني وسريع، ومفتاحه يحوّل الصوت أيضاً":"Groq — free & fast, its key also transcribes voice",
+"DeepSeek — مدفوع ورخيص جداً":"DeepSeek — paid, very cheap","OpenAI (API) — مدفوع":"OpenAI (API) — paid","من":"From","افتح":"Open",
+"لهجة عربية":"Arabic dialect","العربية (فصحى)":"العربية (فصحى)","خليجي":"خليجي","مصري":"مصري","شامي":"شامي","يمني":"يمني",
+"وضوح المشكلة":"Problem clarity","وضوح العميل":"Customer clarity","الاستعداد للدفع":"Willingness to pay","البداية بأقل تكلفة":"Low-cost start","الاختلاف عن الموجود":"Uniqueness",
+"اقتنعت":"Convinced","اقتنعت جزئياً":"Partly convinced","لم تقنعني":"Not convinced","سؤال":"Question"
+};
+const RUBRIC_EN={problem_clarity:"1 vague, generic problem · 3 clear but no evidence it is frequent or painful · 5 specific, frequent, painful, with evidence",
+ customer_clarity:"1 “everyone” · 3 a clear segment · 5 specific people you can reach this week",
+ willingness_to_pay:"1 nobody pays for anything similar · 3 they pay for an alternative · 5 evidence of payment or real commitment (past behaviour, not promises)",
+ low_cost_start:"1 needs big funding before any test · 3 can test with little money · 5 testable this week with almost no money",
+ difference:"1 a copy of what exists · 3 a small improvement · 5 a clear difference that makes customers switch"};
+function tr(root){if(!EN_UI||!root)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){const k=n.nodeValue.trim();if(!k||n.parentElement?.closest("[data-raw]"))continue;if(EN[k]!==undefined)n.nodeValue=n.nodeValue.replace(k,T(EN[k]));else if(ID_UI&&ID[k]!==undefined)n.nodeValue=n.nodeValue.replace(k,ID[k])}
+  root.querySelectorAll?.("[placeholder],[title],[aria-label],optgroup[label]").forEach(e=>{for(const a of["placeholder","title","aria-label","label"]){const v=e.getAttribute(a);if(v&&EN[v.trim()]!==undefined)e.setAttribute(a,T(EN[v.trim()]));else if(v&&ID_UI&&ID[v.trim()]!==undefined)e.setAttribute(a,ID[v.trim()])}})}
+if(EN_UI){tr(document.body);new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(x=>{if(x.nodeType===1)tr(x);else if(x.nodeType===3&&x.parentElement)tr(x.parentElement)})}).observe(document.body,{childList:true,subtree:true});
+  document.title=T("Maqil — from chat to a plan")}
+
+// اتجاه خانات الكتابة: فارغة ← اتجاه الواجهة (فتظهر العبارة الإرشادية سليمة)، وعند الكتابة ← حسب أول حرف
+function autoDir(el){const v=el.value.trim(),m=v.match(/[A-Za-z؀-ۿ]/);el.dir=!m?(EN_UI?"ltr":"rtl"):(/[؀-ۿ]/.test(m[0])?"rtl":"ltr")}
+document.addEventListener("input",e=>{if(e.target.matches?.("[data-autodir]"))autoDir(e.target)});
+new MutationObserver(()=>document.querySelectorAll("[data-autodir]:not([dir])").forEach(autoDir)).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",()=>document.querySelectorAll("[data-autodir]").forEach(autoDir));
+
+// ===== المظهر واللغة =====
+const THEMES=["light","dark","auto"],TICON={auto:"sun-moon",light:"sun",dark:"moon"},TNAME=EN_UI?{auto:T("auto"),light:T("light"),dark:T("dark")}:{auto:"تلقائي",light:"فاتح",dark:"داكن"};
+function applyTheme(t){if(t==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+  $("#themeBtn").innerHTML=ic(TICON[t]);$("#themeBtn").title=L("المظهر: ","Theme: ")+TNAME[t]}
+applyTheme(store.get("theme")||"light");
+// قائمة المظهر (كـshadcn): الوضع فاتح/داكن/تلقائي + لون الواجهة من ثيمات shadcn الرسمية — تغيير فوري
+const ACCENTS=[["neutral","#171717"],["blue","#2563eb"],["green","#16a34a"],["violet","#7c3aed"],["orange","#f97316"],["rose","#e11d48"]];
+function applyAccent(a){if(a&&a!=="neutral")document.documentElement.dataset.accent=a;else delete document.documentElement.dataset.accent}
+applyAccent("neutral");store.set("accent","neutral");  // ألوان الواجهة أُلغيت: الأسود المحايد فقط
+function appearMenu(){let m=$("#appear");if(m){m.remove();return}
+  m=document.createElement("div");m.id="appear";m.className="appear";m.setAttribute("role","dialog");
+  const th=store.get("theme")||"light",ac=store.get("accent")||"neutral";
+  m.innerHTML=`<h4>${L("الوضع","Mode")}</h4><div class="seg2">${[["light","sun",L("فاتح","Light")],["dark","moon",L("داكن","Dark")],["auto","monitor",L("تلقائي","Auto")]].map(([v,i,n])=>`<button type="button" data-th="${v}" aria-pressed="${th===v}">${ic(i)}${n}</button>`).join("")}</div>
+`;
+  $("header .in").appendChild(m);
+  m.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{store.set("theme",b.dataset.th);applyTheme(b.dataset.th);m.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  m.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{store.set("accent",b.dataset.ac);applyAccent(b.dataset.ac);m.querySelectorAll("[data-ac]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  setTimeout(()=>document.addEventListener("pointerdown",function out(e){if(!m.contains(e.target)&&e.target.closest("#themeBtn")==null){m.remove();document.removeEventListener("pointerdown",out)}}),0)}
+$("#themeBtn").onclick=appearMenu;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#appear")?.remove();document.body.classList.remove("drawer")}});
+// اللهجة الافتراضية تتبع لغة الواجهة (لا يمنية افتراضياً — قرار المالك ٢٦/١١)
+{const s=store.get("lang"),enL=x=>x==="en"||x==="id";$("#langSel").value=(s&&enL(s)===EN_UI&&(!ID_UI||s==="id"||s==="en"))?s:(EN_UI?(ID_UI?"id":"en"):"msa")}
+const LNAME={yemeni:"باللهجة اليمنية",gulf:"باللهجة الخليجية",egyptian:"باللهجة المصرية",levantine:"باللهجة الشامية",msa:"بالفصحى المبسّطة",en:"بالإنجليزية",id:"بالإندونيسية"};
+function langNote(){$("#langNote").textContent=EN_UI?($("#langSel").value==="id"?L("","Replies will be in Bahasa Indonesia (change it at the top)","Balasan dalam Bahasa Indonesia (ubah di atas)"):L("","Replies will be in English (change it at the top)","Balasan dalam bahasa Inggris (ubah di atas)")):"الرد سيكون "+LNAME[$("#langSel").value]+" (غيّرها من الأعلى)"}
+$("#langSel").onchange=()=>{const v=$("#langSel").value;store.set("lang",v);
+  const ui=v==="id"?"id":v==="en"?"en":"ar";if(ui!==UI){store.set("ui",ui);location.reload();return}langNote()};langNote();
+{const t=$("#trustLine");if(t)t.innerHTML=L("<b>مجاني</b> · بلا حساب ولا بريد · النقد خلال نصف دقيقة تقريباً","<b>Free</b> · no account, no email · critique in about 30 seconds")}
+const lang=()=>$("#langSel").value;
+
+// ===== المشاركة (مفعّلة افتراضياً) =====
+const shareOn=()=>store.get("share")!=="0";  // مفعّلة افتراضياً حتى يوقفها المستخدم
+function syncShare(){document.querySelectorAll(".share-sw").forEach(x=>x.checked=shareOn())}
+document.addEventListener("change",e=>{if(!e.target.matches?.(".share-sw"))return;store.set("share",e.target.checked?"1":"0");syncShare();
+  const msg=e.target.checked?L("✓ المشاركة مفعّلة: أفكارك القادمة تصل للفريق بلا اسمك.","✓ Sharing on: your next ideas reach the team without your name.")
+    :L("أُوقفت المشاركة: أفكارك القادمة تبقى في متصفحك فقط. ما شاركته سابقاً محفوظ بلا اسمك؛ لحذفه اكتب لنا في خانة التقييم.","Sharing off: your next ideas stay in your browser only. What you shared before is stored without your name; to remove it, tell us in the feedback box.");
+  const s=e.target.closest(".share-row")?.querySelector("small");if(s){s.textContent=msg;setTimeout(()=>{s.textContent=L("بدون اسمك. أوقفها متى شئت من هنا أو من السجل الجانبي.","No name attached. Turn it off anytime here or in the history panel.")},6000)}});
+new MutationObserver(()=>document.querySelectorAll(".share-sw").forEach(x=>{if(x.checked!==shareOn())x.checked=shareOn()})).observe(document.body,{childList:true,subtree:true});syncShare();
+
+// ===== الحد اليومي =====
+let QLIM={ideas:8,turns:40},QNOW=null;
+const numL=n=>EN_UI?String(n):String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function qLow(){const q=QNOW;if(!q)return;const put=(id,txt)=>{const e=$(id);if(e){e.textContent=txt;e.classList.toggle("hidden",!txt)}};
+  put("#qlowStart",q.ideas<=2?(q.ideas>0?L(`بقي لك اليوم ${numL(q.ideas)} ${q.ideas===1?"فكرة":"فكرتان"} · يتجدّد الحد غداً`,`${q.ideas} idea${q.ideas>1?"s":""} left today · resets tomorrow`,`Sisa ${q.ideas} ide hari ini · direset besok`):L("انتهت أفكارك لليوم · يتجدّد الحد غداً","No ideas left today · resets tomorrow")):"");
+  put("#qlowDeb",q.turns<=5?(q.turns>0?L(`بقي لك اليوم ${numL(q.turns)} ردود · يتجدّد الحد غداً`,`${q.turns} replies left today · resets tomorrow`,`Sisa ${q.turns} balasan hari ini · direset besok`):L("انتهت ردودك لليوم · يتجدّد الحد غداً","No replies left today · resets tomorrow")):"")}
+function showQuota(q){if(!q)return;if(q.limits)QLIM=q.limits;QNOW=q;const el=$("#quota");el.classList.remove("hidden");
+  const pct=Math.max(0,Math.min(100,Math.round(q.ideas/QLIM.ideas*100))),lv=pct>50?"hi":pct>20?"mid":"lo";
+  el.className="qring lv-"+lv;el.querySelector(".qfg").style.strokeDasharray=pct+" 100";el.querySelector("b").textContent=numL(q.ideas);
+  const lab=L(`حدّك اليوم: بقي ${numL(q.ideas)} من ${numL(QLIM.ideas)} أفكار و${numL(q.turns)} من ${numL(QLIM.turns)} ردّاً`,`Today's limit: ${q.ideas} of ${QLIM.ideas} ideas and ${q.turns} of ${QLIM.turns} replies left`,`Batas hari ini: sisa ${q.ideas} dari ${QLIM.ideas} ide dan ${q.turns} dari ${QLIM.turns} balasan`);
+  el.setAttribute("aria-label",lab);el.title=lab;
+  const bar=(t,a,b)=>{const w=Math.max(0,Math.min(100,Math.round(a/b*100)));return `<div class="qrow"><div class="qtop"><span>${esc(t)}</span><b>${numL(a)} ${esc(L("من","of"))} ${numL(b)}</b></div><div class="qbar lv-${w>50?"hi":w>20?"mid":"lo"}"><i style="width:${w}%"></i></div></div>`};
+  $("#qpop").innerHTML=`<b class="qh">${esc(L("المتبقي لك اليوم","Left for you today"))}</b>${bar(L("أفكار جديدة","New ideas"),q.ideas,QLIM.ideas)}${bar(L("ردود في النقاش","Debate replies"),q.turns,QLIM.turns)}<p class="qn">${esc(L("مجاني · يتجدّد كل يوم · الحد لكل متصفح","Free · resets daily · per browser"))}</p>`;
+  qLow();
+  const m=$("#quota2");if(m)m.innerHTML=L(`المتبقي لك اليوم: <b>${q.ideas}</b> أفكار و<b>${q.turns}</b> ردّاً`,`Left today: <b>${q.ideas}</b> ideas, <b>${q.turns}</b> replies`,`Sisa hari ini: <b>${q.ideas}</b> ide, <b>${q.turns}</b> balasan`);
+  el.title=L(`حدّك اليومي في التجربة المجانية${q.limits?`: ${q.limits.ideas} أفكار و${q.limits.turns} ردّاً`:""}. يتجدّد كل يوم.`,
+    `Your daily free-trial limit${q.limits?`: ${q.limits.ideas} ideas and ${q.limits.turns} replies`:""}. Resets every day.`,`Batas harian uji coba gratis${q.limits?`: ${q.limits.ideas} ide dan ${q.limits.turns} balasan`:""}. Direset setiap hari.`);el.title=lab}
+
+// ===== الإعدادات =====
+const GUIDES={
+  gemini:{models:["gemini-3-flash-preview","gemini-3.5-flash","gemini-3.5-flash-lite"],html:`<ol class="steps-ui"><li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li><li>سجّل الدخول بحساب Google</li><li>اضغط <kbd class="ui">Create API key</kbd></li><li>انسخ المفتاح والصقه تحت</li></ol>`},
+  openrouter:{models:["google/gemma-4-31b-it:free","nvidia/nemotron-3-ultra-550b-a55b:free"],html:`<ol class="steps-ui"><li>افتح <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a></li><li>اضغط <kbd class="ui">Create Key</kbd></li><li>انسخه والصقه تحت. مجاني مع النماذج المنتهية بـ<kbd class="ui">:free</kbd> فقط</li></ol>`},
+  groq:{models:["openai/gpt-oss-120b","llama-3.3-70b-versatile"],html:`<ol class="steps-ui"><li>افتح <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></li><li>اضغط <kbd class="ui">Create API Key</kbd></li><li>انسخه والصقه تحت. نفس المفتاح يحوّل صوتك إلى نص</li></ol>`},
+  deepseek:{models:["deepseek-chat"],html:`<ol class="steps-ui"><li>افتح <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com/api_keys</a></li><li>أنشئ مفتاحاً واشحن رصيداً صغيراً</li><li>انسخه والصقه تحت</li></ol>`},
+  openai:{models:["gpt-4o-mini"],html:`<ol class="steps-ui"><li>افتح <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a></li><li>أنشئ مفتاحاً (غير اشتراك ChatGPT Plus، ويحتاج رصيداً)</li><li>انسخه والصقه تحت</li></ol>`},
+};
+if(EN_UI){GUIDES.gemini.html=`Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, sign in with Google → <b>Create API key</b> → copy and paste it below.`;
+  GUIDES.openrouter.html=`Open <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> → <b>Create Key</b>. Free only with models ending in <code>:free</code>.`;
+  GUIDES.groq.html=`Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> → <b>Create API Key</b>. The same key also transcribes your voice.`;
+  GUIDES.deepseek.html=`Open <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com/api_keys</a> → create a key and top up a small balance.`;
+  GUIDES.openai.html=`Open <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>. This is separate from ChatGPT Plus and needs credit.`}
+if(ID_UI){GUIDES.gemini.html=`Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, masuk dengan Google → <b>Create API key</b> → salin lalu tempel di bawah.`;
+  GUIDES.openrouter.html=`Buka <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> → <b>Create Key</b>. Gratis hanya untuk model yang berakhiran <code>:free</code>.`;
+  GUIDES.groq.html=`Buka <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> → <b>Create API Key</b>. Kunci yang sama juga menyalin suaramu.`;
+  GUIDES.deepseek.html=`Buka <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com/api_keys</a> → buat kunci dan isi sedikit saldo.`;
+  GUIDES.openai.html=`Buka <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>. Ini terpisah dari ChatGPT Plus dan perlu saldo.`}
+function cfg(){return{provider:store.get("provider")||"gemini",key:store.get("key"),model:store.get("model"),stt:store.get("stt")||"cloud",sttKey:store.get("sttKey")}}
+function hdrs(extra={}){const c=cfg(),h={...extra,"X-Client-Id":CID};
+  if(c.key){h["X-LLM-Provider"]=c.provider;h["X-LLM-Key"]=c.key;if(c.model)h["X-LLM-Model"]=c.model}
+  h["X-STT-Mode"]=c.stt; if(c.sttKey)h["X-STT-Key"]=c.sttKey; return h}
+function showGuide(){const p=$("#provider").value,g=GUIDES[p];$("#guide").innerHTML=g.html;
+  $("#models").innerHTML=g.models.map(m=>`<option value="${m}">`).join("");$("#model").placeholder=L("الافتراضي: ","Default: ")+g.models[0];
+  const cloud=document.querySelector('input[name=stt]:checked').value==="cloud";$("#sttKeyBox").classList.toggle("hidden",!cloud||p==="groq")}
+function openSettings(){const c=cfg();$("#provider").value=c.provider;$("#key").value=c.key;$("#model").value=c.model;$("#sttKey").value=c.sttKey;
+  document.querySelector(`input[name=stt][value=${c.stt}]`).checked=true;showGuide();syncShare();$("#settings").showModal()}
+$("#openSettings").onclick=openSettings;$("#closeSettings").onclick=()=>$("#settings").close();
+$("#settings").addEventListener("click",e=>{if(e.target!==$("#settings"))return;const r=$("#settings").getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("#settings").close()});
+$("#provider").onchange=()=>{$("#model").value="";showGuide()};
+document.querySelectorAll("input[name=stt]").forEach(r=>r.onchange=showGuide);
+$("#saveSettings").onclick=()=>{const p=$("#provider").value,k=$("#key").value.trim();
+  store.set("provider",p);store.set("key",k);store.set("model",k?($("#model").value.trim()||GUIDES[p].models[0]):"");
+  store.set("stt",document.querySelector('input[name=stt]:checked').value);store.set("sttKey",$("#sttKey").value.trim());
+  $("#setStatus").textContent=L("✓ حُفظ","✓ Saved");checkKey();setTimeout(()=>{$("#settings").close();$("#setStatus").textContent=""},600)};
+function checkKey(){$("#needKey").classList.toggle("hidden",!!(cfg().key||META.server_key||META.mock));$("#serverOk").classList.toggle("hidden",!META.server_key)}
+fetch("/api/meta").then(r=>r.json()).then(m=>{META=m;LABELS=m.scores;if(!m.local_stt)$("#localOpt").classList.add("hidden");checkKey();if(cur)renderWork()}).catch(()=>{});
+fetch("/api/quota",{headers:{"X-Client-Id":CID}}).then(r=>r.json()).then(showQuota).catch(()=>{});
+
+// ===== السجل الجانبي =====
+// السجل الجانبي كتطبيقات Gemini/ChatGPT: في الكمبيوتر ظاهر افتراضياً ويُخفى بالزر (ويُحفظ اختيارك)،
+// وفي الشاشات الضيقة (جوال، نصف شاشة، تكبير كبير) مخفي ويُفتح فوق الصفحة ويُغلق بالضغط خارجه
+const wide=()=>matchMedia("(min-width:1024px)").matches;
+function applySide(){document.body.classList.toggle("side-closed",wide()&&store.get("side")==="closed");if(wide())document.body.classList.remove("drawer")}
+applySide();matchMedia("(min-width:1024px)").addEventListener("change",applySide);
+$("#menuBtn").onclick=()=>{if(wide()){store.set("side",store.get("side")==="closed"?"open":"closed");applySide()}else document.body.classList.toggle("drawer")};
+$("#overlay").onclick=()=>document.body.classList.remove("drawer");
+function closeDrawer(){document.body.classList.remove("drawer")}
+
+// ===== الحالة الحية =====
+function setStatus(t,el="#status"){$(el).textContent=t;$(el).title=t}
+function startLive(btn,el,stages){
+  const t0=Date.now(),label=btn.innerHTML;btn.classList.add("busy");btn.disabled=true;
+  const st=$(el);st.classList.add("live");
+  const tick=()=>{const s=Math.floor((Date.now()-t0)/1000);let m=stages[0][1];for(const[a,b]of stages)if(s>=a)m=b;
+    st.innerHTML=esc(m)+"… <span class=sec>"+s+L("ث","s")+"</span>"};
+  tick();const iv=setInterval(tick,1000);
+  return ()=>{clearInterval(iv);btn.classList.remove("busy");btn.disabled=false;btn.innerHTML=label;st.classList.remove("live")};
+}
+const RUN_STAGES=EN_UI?[[0,T("Connecting to the advisor")],[3,T("Understanding your idea")],[10,T("Critiquing it honestly and scoring it")],[22,T("Writing your week plan and first step")],[45,T("Service is a bit busy, trying another route")],[90,T("Still working, thanks for your patience")]]
+ :[[0,"أتصل بالمستشار"],[3,"أفهم فكرتك"],[10,"أنقدها بصدق وأعطيها درجات"],[22,"أكتب خطة الأسبوع وأول خطوة"],[45,"الخدمة مزدحمة قليلاً، أجرّب طريقاً آخر"],[90,"ما زلت أعمل، شكراً على صبرك"]];
+const DEB_STAGES=EN_UI?[[0,T("Maqil is reading your reply")],[4,T("Weighing your argument")],[12,T("Updating your idea and scores")],[35,T("Service is a bit busy, trying another route")]]
+ :[[0,"مقيل يقرأ ردّك"],[4,"يزن حجّتك"],[12,"يحدّث فكرتك ودرجاتها"],[35,"الخدمة مزدحمة قليلاً، أجرّب طريقاً آخر"]];
+// رسائل الخادم بالعربية ← ترجمتها في الواجهة الإنجليزية
+const ERR_EN=[["قصيرة جداً","Your idea is too short — say a bit more."],["طويلة جداً","Your idea is too long; summarize it in 6000 characters."],
+ ["حدّك اليومي","You reached your daily limit. It resets tomorrow — thanks for trying Maqil "],["مزدحمة","The service is busy right now. Please try again in a moment."],
+ ["المفتاح غير صحيح","The key is invalid or expired. Check it in Settings."],["اكتب ردّك","Write your reply first."],["طال الانتظار","No reply arrived in time. Please try again shortly."]];
+const errMsg=m=>{if(!EN_UI)return m;const f=ERR_EN.find(([a])=>String(m).includes(a));return f?f[1]:m};
+async function post(url,body,ms=180000){
+  if(!navigator.onLine) throw new Error(L("لا يوجد اتصال بالإنترنت.","No internet connection."));
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(url,{method:"POST",signal:ac.signal,headers:hdrs({"Content-Type":"application/json"}),body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(errMsg(j.detail||(L("خطأ ","Error ")+r.status)));return j}
+  catch(e){throw new Error(e.name==="AbortError"?errMsg("طال الانتظار ولم يصل رد. أعد المحاولة بعد قليل."):e.message)}
+  finally{clearTimeout(to)}
+}
+// v0.4 — البثّ اللحظي: يقرأ أحداث SSE من الخادم، والخادم يمرّرها من سيرفر النموذج كما تُولَّد
+async function postStream(url,body,onEv,ms=180000){
+  if(!navigator.onLine) throw new Error(L("لا يوجد اتصال بالإنترنت.","No internet connection."));
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(url,{method:"POST",signal:ac.signal,headers:hdrs({"Content-Type":"application/json"}),body:JSON.stringify(body)});
+    if(!r.ok){const j=await r.json().catch(()=>({}));const e=new Error(errMsg(j.detail||(L("خطأ ","Error ")+r.status)));e.http=r.status;throw e}
+    if(!r.body){const e=new Error("no stream");e.nostream=true;throw e}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf="",result=null;
+    for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
+      let i;while((i=buf.indexOf("\n\n"))>=0){const ev=buf.slice(0,i);buf=buf.slice(i+2);
+        const line=ev.split("\n").find(l=>l.startsWith("data:"));if(!line)continue;const o=JSON.parse(line.slice(5));
+        if(o.t==="error")throw new Error(errMsg(o.detail));if(o.t==="done")result=o.result;else onEv(o)}}
+    if(!result){const e=new Error(L("انقطع الاتصال قبل اكتمال الرد. أعد المحاولة.","The connection dropped before the reply finished. Please try again."));e.nostream=true;throw e}
+    return result}
+  catch(e){if(e.name==="AbortError")throw new Error(errMsg("طال الانتظار"));throw e}
+  finally{clearTimeout(to)}
+}
+// قراءة JSON ناقص أثناء توليده: قيمة نصية لمفتاح (مكتملة أو نصفها) وعناصر قائمة نصية
+function pStr(src,key){const m=src.match(new RegExp('"'+key+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)("?)'));if(!m)return null;
+  try{return JSON.parse('"'+m[1].replace(/\\$/,"")+'"')}catch(e){return m[1]}}
+function pArr(src,key){const m=src.match(new RegExp('"'+key+'"\\s*:\\s*\\[([\\s\\S]*?)(\\]|$)'));if(!m)return [];
+  return [...m[1].matchAll(/"((?:[^"\\]|\\.)*)("?)/g)].map(x=>{try{return JSON.parse('"'+x[1].replace(/\\$/,"")+'"')}catch(e){return x[1]}})}
+
+// ===== السهم المنبّه =====
+let nudgeTarget=null,nudgeObs=null;
+function nudge(target,label,up=false){
+  if(!target||coach.on)return;nudgeTarget=target;$("#nudgeTxt").textContent=label;$("#nudge").classList.toggle("up",up);
+  nudgeObs?.disconnect();
+  nudgeObs=new IntersectionObserver(es=>{const vis=es[0].isIntersecting;$("#nudge").classList.toggle("on",!vis);if(vis)nudgeObs.disconnect()},{threshold:.2});
+  nudgeObs.observe(target);
+}
+$("#nudge").onclick=()=>{nudgeTarget?.scrollIntoView({behavior:"smooth",block:"start"});$("#nudge").classList.remove("on")};
+
+// ===== الصوت (v0.10): يظهر النص وأنت تتكلم، من موضع المؤشر، وتعدّل وأنت مستمر — مثل Claude =====
+// الأساس: تعرّف المتصفح على الكلام (Chrome/Edge/Android). الاحتياط (Brave/Firefox/عند الفشل): تسجيل ← WAV ← Gemini على الخادم.
+const SRLANG={yemeni:"ar-YE",gulf:"ar-SA",egyptian:"ar-EG",levantine:"ar-JO",msa:"ar-SA",en:"en-US",id:"id-ID"};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function growTA(ta){if(!ta)return;ta.style.height="auto";const mx=ta.id==="text"?360:200;ta.style.height=Math.min(ta.scrollHeight+2,mx)+"px";ta.style.overflowY=ta.scrollHeight>mx?"auto":"hidden"}
+document.addEventListener("input",e=>{if(e.target.matches?.(".cbox textarea"))growTA(e.target)});
+let dict=null;  // جلسة إملاء واحدة نشطة
+function stopDict(){if(!dict)return;const d=dict;dict=null;d.stop()}
+function micUI(btn,on,busy){btn.classList.toggle("on",!!on);btn.classList.toggle("busy-mic",!!busy);btn.innerHTML=ic(busy?"loader":on?"square":"mic");
+  btn.setAttribute("aria-label",on?L("أوقف الإملاء","Stop dictation"):L("تكلّم بدل الكتابة","Speak instead of typing"))}
+function insertAtCaret(ta,base,text){const v=base.before+(base.before&&!/\s$/.test(base.before)&&text?" ":"")+text;ta.value=v+base.after;ta.selectionStart=ta.selectionEnd=v.length;autoDir(ta);growTA(ta)}
+function startDict(ta,btn,note){
+  if(dict){stopDict();return}
+  ta.focus();const base={before:ta.value.slice(0,ta.selectionStart),after:ta.value.slice(ta.selectionEnd)};
+  const fallback=()=>recordFallback(ta,btn,note,base);
+  if(!SR||store.get("srBroken")==="1")return fallback();
+  const r=new SR();r.lang=SRLANG[lang()]||"ar-SA";r.continuous=true;r.interimResults=true;let fin="",failed=false;
+  r.onresult=ev=>{let inter="";for(let i=ev.resultIndex;i<ev.results.length;i++){const x=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=x+" ";else inter+=x}
+    insertAtCaret(ta,base,(fin+inter).trim())};
+  r.onerror=ev=>{if(["network","service-not-allowed","language-not-supported"].includes(ev.error)){failed=true;store.set("srBroken","1")}
+    else if(ev.error==="not-allowed")note(L("اسمح للموقع باستعمال المايك من شريط العنوان.","Allow microphone access from the address bar."))};
+  r.onend=()=>{if(dict?.r===r)dict=null;micUI(btn,false);if(failed&&!fin)fallback()};
+  dict={r,stop:()=>r.stop()};
+  try{r.start();micUI(btn,true);note(L("أسمعك… تكلّم والنص يظهر هنا، واضغط المربع للإيقاف.","Listening… speak and the text appears here; press the square to stop."))}
+  catch(e){dict=null;fallback()}
+}
+async function toWav(blob){const ac=new (window.AudioContext||window.webkitAudioContext)();const buf=await ac.decodeAudioData(await blob.arrayBuffer());
+  const sr=16000,len=Math.max(1,Math.floor(buf.duration*sr)),off=new OfflineAudioContext(1,len,sr),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();
+  const pcm=(await off.startRendering()).getChannelData(0),dv=new DataView(new ArrayBuffer(44+pcm.length*2)),w=(o,s)=>[...s].forEach((c,i)=>dv.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");dv.setUint32(4,36+pcm.length*2,true);w(8,"WAVEfmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,pcm.length*2,true);
+  for(let i=0;i<pcm.length;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,pcm[i]))*0x7fff,true);ac.close();return new Blob([dv],{type:"audio/wav"})}
+async function recordFallback(ta,btn,note,base){
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){note(L("لم أصل للمايك: ","Couldn't access the mic: ")+e.message);return}
+  const mr=new MediaRecorder(stream),chunks=[];mr.ondataavailable=e=>chunks.push(e.data);
+  mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());micUI(btn,false,true);note(L("أحوّل صوتك إلى نص…","Turning your voice into text…"));
+    try{const wav=await toWav(new Blob(chunks,{type:mr.mimeType||"audio/webm"}));const fd=new FormData();fd.append("audio",wav,"voice.wav");
+      const r=await fetch("/api/transcribe",{method:"POST",headers:hdrs({"X-Lang":lang()==="en"?"en":"ar"}),body:fd});const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(errMsg(j.detail||r.status));insertAtCaret(ta,base,(j.text||"").trim());note(L("راجع النص وعدّله إن لزم.","Check the text and edit if needed."))}
+    catch(e){note(L("تعذّر التحويل: ","Couldn't transcribe: ")+e.message)}finally{micUI(btn,false)}};
+  dict={stop:()=>mr.state==="recording"&&mr.stop()};mr.start();micUI(btn,true);
+  note(L("أسجّل… تكلّم ثم اضغط المربع، ويظهر النص بعدها بثوانٍ.","Recording… speak, then press the square; the text appears a few seconds later."))
+}
+$("#rec").onclick=()=>startDict($("#text"),$("#rec"),x=>setStatus(x));
+
+// لوحة البثّ: يظهر النقد كلمةً كلمةً أثناء توليده
+function liveCard(){let c=$("#live");if(!c){c=document.createElement("div");c.id="live";c.className="card";
+  $("#start .hero .card").appendChild(c)}return c}
+function paintLive(an,pl){const c=liveCard(),t=pStr(an,"title"),r=pStr(an,"refined_idea"),da=pArr(an,"devils_advocate"),fs=pStr(pl,"first_step_today");
+  const cur=fs!=null?"fs":da.length?"da":r!=null?"r":"t";
+  c.innerHTML=`<small class="status">${L("<i data-lucide='pen-line' class='ic'></i>مقيل يكتب الآن…","<i data-lucide='pen-line' class='ic'></i>Maqil is writing…")}</small>`
+   +(t!=null?`<div class="lv-title ${cur==="t"?"caret":""}">${esc(t)}</div>`:`<div class="lv-title caret"></div>`)
+   +(r!=null?`<div class="lv-sec"><small>${L("فكرتك موضّحة","Your idea, clarified")}</small><div class="${cur==="r"?"caret":""}">${esc(r)}</div></div>`:"")
+   +(da.length?`<div class="lv-sec"><small><i data-lucide='flame' class='ic'></i>${L("محامي الشيطان","Devil's advocate")}</small><ul>${da.map((x,i)=>`<li class="${cur==="da"&&i===da.length-1?"caret":""}">${esc(x)}</li>`).join("")}</ul></div>`:"")
+   +(fs!=null?`<div class="lv-sec"><small><i data-lucide='circle-check' class='ic'></i>${L("خطوتك اليوم","Your step today")}</small><div class="caret">${esc(fs)}</div></div>`:"")}
+
+// أمثلة جاهزة تسهّل أول تجربة
+const EXAMPLES=EN_UI?[["coffee",T("A coffee cart at my university that sells cheap Arabic coffee between lectures.")],["wrench",T("A weekend repair cafe where IT students fix their classmates' phones and laptops for a small fee.")],["book-open",T("An app that matches students who want to practice languages with native speakers on campus.")]]
+ :[["coffee","عربة قهوة عربية رخيصة في الجامعة تبيع بين المحاضرات للطلاب والموظفين."],["wrench","ورشة صيانة يوم السبت يصلح فيها طلاب IT جوالات ولابتوبات زملائهم مقابل مبلغ رمزي."],["book-open","تطبيق يربط الطلاب الذين يريدون ممارسة اللغات مع متحدثين أصليين في نفس الجامعة."]];
+$("#exList").innerHTML=EXAMPLES.map(([i,x],k)=>`<button class="chip" type="button" data-k="${k}">${ic(i)}<span>${esc(x.length>46?x.slice(0,46)+"…":x)}</span></button>`).join("");
+document.querySelectorAll("#exList .chip").forEach(c=>c.onclick=()=>{const v=EXAMPLES[+c.dataset.k][1];$("#text").value=v;autoDir($("#text"));$("#text").dispatchEvent(new Event("input"));$("#text").focus()});
+
+// ===== الإرشاد الخفيف (أول مرة فقط) =====
+const TOUR=()=>store.get("tour")||"0";
+function pulse(el){if(!el)return;el.classList.remove("hint-pulse");void el.offsetWidth;el.classList.add("hint-pulse");setTimeout(()=>el.classList.remove("hint-pulse"),5600)}
+// إرشاد لأول زيارة فقط: فقاعة عائمة واحدة بسهم، تُغلق بـ× أو تختفي عند أول كتابة/تشغيل، ولا تعود
+function endTour(){}  // الفقاعة القديمة أُلغيت في v0.13؛ الجولة الجديدة أدناه
+const COACH=[
+ {sel:"#cbStart",t:L("اكتب فكرتك","Write your idea"),d:L("فكرة مشروع حقيقية بجملتين أو أكثر، أو اضغط المايك وتكلّم.","A real project idea in two sentences or more, or press the mic and speak."),until:"idea"},
+ {sel:"#run",t:L("اضغط «انقدها وخطّط لي»","Press “Critique it & plan for me”"),d:L("يقرأ مقيل فكرتك ويكتب النقد خلال نصف دقيقة تقريباً.","Maqil reads your idea and writes the critique in about 30 seconds."),until:"run"},
+ {sel:"#live",t:L("انتظر قليلاً","Wait a moment"),d:L("مقيل يكتب الآن، وستنتقل للنتيجة وحدها.","Maqil is writing now; you'll move to the result automatically."),until:"result",soft:true},
+ {sel:"#work .side .card",t:L("درجتك وخطوتك اليوم","Your score and your step today"),d:L("الرقم جدوى فكرتك المبدئية، والمربع الأزرق خطوة تبدأ بها اليوم خلال ساعة.","The number is your idea's early viability; the blue box is a step you can take today within an hour."),btn:true},
+ {sel:"#goDebate",t:L("أقوى الاعتراضات","The strongest objections"),d:L("فوق هذا الزر أقوى ما يُقال ضد فكرتك. اضغطه لتردّ عليها.","Above this button are the strongest objections. Press it to answer them."),until:"debate"},
+ {sel:"#debateCard .cbox",t:L("ردّ على اعتراض واحد","Answer one objection"),d:L("اكتب ردّك وأرسله. الحجة القوية ترفع درجاتك.","Type your reply and send it. A strong argument raises your scores."),until:"reply"},
+ {sel:"#chat",t:L("أحسنت، أنهيت الجولة","Well done, tour complete"),d:L("اقرأ ردّ مقيل وتابع النقاش كما تشاء. بعد قليل تظهر لك نافذة تقييم قصيرة.","Read Maqil's reply and keep debating as you like. A short rating window will appear soon."),btn:true,last:true}];
+const coach={on:false,i:0,el:null,hl:null,raf:0};
+function coachBox(){if(coach.el)return coach.el;const b=document.createElement("div");b.className="mqc";b.id="coach";b.setAttribute("role","dialog");b.setAttribute("aria-live","polite");document.body.appendChild(b);coach.el=b;
+  addEventListener("scroll",coachPlace,{passive:true});addEventListener("resize",coachPlace);return b}
+function coachPlace(){cancelAnimationFrame(coach.raf);coach.raf=requestAnimationFrame(()=>{const b=coach.el,t=coach.hl;if(!b||!coach.on)return;
+  if(innerWidth<=640||!t||coach.min){b.style.removeProperty("top");b.style.removeProperty("left");if((!t||coach.min)&&innerWidth>640){b.style.top=(innerHeight-b.offsetHeight-20)+"px";b.style.left=((innerWidth-b.offsetWidth)/2)+"px"}return}
+  const r=t.getBoundingClientRect(),h=b.offsetHeight,w=b.offsetWidth,below=r.bottom+14+h<innerHeight;
+  b.style.top=Math.max(70,below?r.bottom+14:r.top-h-14)+"px";
+  const x=EN_UI?r.left:r.right-w;b.style.left=Math.min(innerWidth-w-12,Math.max(12,x))+"px"})}
+const shown=sel=>{const e=document.querySelector(sel);return e&&e.getClientRects().length?e:null};
+function coachShow(tries=0){if(!coach.on)return;const st=COACH[coach.i],b=coachBox(),t=shown(st.sel);
+  coach.hl?.classList.remove("coach-hl");coach.hl=null;
+  if(!t&&tries<12){b.classList.remove("on");setTimeout(()=>coachShow(tries+1),150);return}
+  if(t&&!st.soft&&!coach.min){t.classList.add("coach-hl");coach.hl=t}else if(t)coach.hl=t;
+  const nx=st.last?coach.i:reach(coach.i+1,1),bk=reach(coach.i-1,-1);
+  const later=!t?`<p class="c-later">${esc(L("سيظهر هذا الجزء بعد أن ترسل فكرتك.","This part appears after you send your idea."))}</p>`:"";
+  const top=`<div class="c-top"><button type="button" class="c-ic c-min" aria-label="${esc(L("تصغير","Minimise"))}" title="${esc(L("تصغير","Minimise"))}">${ic("minus")}</button><button type="button" class="c-ic c-x" aria-label="${esc(L("إغلاق الجولة","Close the tour"))}" title="${esc(L("إغلاق الجولة","Close the tour"))}">${ic("x")}</button></div>`;
+  b.classList.toggle("min",!!coach.min);
+  b.innerHTML=coach.min
+    ?`<button type="button" class="c-pill">${ic("map")}<span>${esc(L("الجولة","Tour"))} ${coach.i+1}/${COACH.length}: ${esc(st.t)}</span>${ic("chevron-up")}</button>`
+    :`${top}<b>${esc(st.t)}</b><p>${esc(st.d)}</p>${later}<div class="crow">${bk>=0?`<button type="button" class="c-back">${esc(L("السابق","Back"))}</button>`:""}${nx>=0?`<button type="button" class="c-go">${esc(st.last?L("تمّ","Done"):L("التالي","Next"))}</button>`:`<span class="c-wait">${esc(L("نفّذ هذه الخطوة لتتابع","Do this step to continue"))}</span>`}<span class="c-n">${coach.i+1}/${COACH.length}</span></div>`;
+  b.querySelector(".c-pill")?.addEventListener("click",()=>{coach.min=false;coach.autoMin=false;if(coach.i>=2&&coach.idea&&(!cur||cur.id!==coach.idea)){const d=allIdeas().find(x=>x.id===coach.idea);if(d){openWork(d);return}}coachShow()});
+  b.querySelector(".c-min")?.addEventListener("click",()=>{coach.min=true;coachShow()});
+  b.querySelector(".c-x")?.addEventListener("click",coachEnd);
+  b.querySelector(".c-back")?.addEventListener("click",()=>coachGo(bk));
+  b.querySelector(".c-go")?.addEventListener("click",()=>st.last?coachEnd():coachGo(nx));
+  if(t&&!coach.min){const r=t.getBoundingClientRect(),bottomGap=innerWidth<=640?190:30;if(r.top<70||r.bottom>innerHeight-bottomGap)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})}
+  b.classList.add("on");coachPlace();setTimeout(coachPlace,450)}
+// dir: ‎+1 للأمام، ‎-1 للخلف؛ خطوة الانتظار تُتخطّى إن لم يكن مقيل يكتب الآن
+// أقرب خطوة ظاهر هدفها في هذا الاتجاه (خطوة «انتظر» تُتخطّى)، أو -1: لا نقفز لما لم يظهر بعد
+function reach(i,dir){while(i>=0&&i<COACH.length&&COACH[i].soft&&!shown(COACH[i].sel))i+=dir;return i>=0&&i<COACH.length&&shown(COACH[i].sel)?i:-1}
+function coachGo(i,dir=1){while(i>0&&i<COACH.length&&COACH[i].soft&&!shown(COACH[i].sel))i+=dir;
+  if(i>=COACH.length)return coachEnd();coach.i=Math.max(0,i);coachShow()}
+function coachNav(){if(!coach.on||!coach.el)return;const work=coach.i>=2,here=work?(!!cur&&cur.id===coach.idea):!cur;
+  if(!here&&!coach.min){coach.min=true;coach.autoMin=true;coachShow()}else if(here&&coach.autoMin){coach.min=false;coach.autoMin=false;coachShow()}}
+function coachEv(name){if(!coach.on)return;if(name==="result"&&cur)coach.idea=cur.id;const k=COACH.findIndex((s,j)=>j>=coach.i&&s.until===name);if(k>=0)coachGo(k+1)}
+function coachEnd(){coach.on=false;store.set("tour","done");coach.hl?.classList.remove("coach-hl");coach.hl=null;coach.el?.classList.remove("on");setTimeout(()=>{if(!coach.on&&coach.el){coach.el.remove();coach.el=null}},250)}
+function coachStart(){store.set("tour","done");coach.on=true;coach.min=false;coach.autoMin=false;
+  if(cur&&!$("#work").classList.contains("hidden")){coach.idea=cur.id;coach.i=3}else coach.i=0;setTimeout(coachShow,60)}
+function coachOffer(){const b=coachBox();coach.on=true;coach.i=0;coach.hl=null;
+  b.innerHTML=`<b>${esc(L("أول مرة هنا؟","First time here?"))}</b><p>${esc(L("جولة قصيرة تعلّمك وأنت تجرّب فكرتك فعلاً، خطوة بخطوة (دقيقتان).","A short tour that teaches you while you actually try your idea, step by step (2 minutes)."))}</p><div class="crow"><button type="button" class="c-go">${esc(L("ابدأ الجولة","Start the tour"))}</button><button type="button" class="c-x">${esc(L("لا، شكراً","No thanks"))}</button></div>`;
+  b.querySelector(".c-go").onclick=()=>{coach.i=0;coachShow()};b.querySelector(".c-x").onclick=coachEnd;b.classList.add("on");coachPlace();setTimeout(coachPlace,450)}
+function openGuide(){const h=$("#guideHost");
+  h.innerHTML=`<h2 style="margin-top:0">${ic("circle-help")}${esc(L("كيف أستعمل مقيل؟","How do I use Maqil?"))}</h2>
+  <ol>${[L("اكتب فكرة مشروع حقيقية، أو اضغط المايك وتكلّم.","Write a real project idea, or press the mic and speak."),
+    L("اضغط «انقدها وخطّط لي» وانتظر نصف دقيقة تقريباً.","Press “Critique it & plan for me” and wait about 30 seconds."),
+    L("اقرأ درجتك، و«خطوتك اليوم» في المربع الأزرق.","Read your score and “Your step today” in the blue box."),
+    L("اقرأ اعتراضات «محامي الشيطان» ثم اضغط «ردّ على الاعتراضات».","Read the devil's advocate objections, then press “Answer the objections”."),
+    L("اكتب ردّك وأرسله؛ الحجة القوية ترفع درجاتك وتحدّث فكرتك.","Send your reply; a strong argument raises your scores and updates your idea."),
+    L("قيّم مقيل في النافذة التي تظهر لك.","Rate Maqil in the window that appears.")].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+  <p class="gnote">${esc(L("زر «تفكير أعمق» في خانة الرد يجعل مقيل يتأنّى في الرد (أبطأ وأدق). الحد اليومي المجاني: ٨ أفكار و٤٠ ردّاً لكل متصفح. أفكارك محفوظة في متصفحك.","The “Think deeper” button in the reply box makes Maqil take its time (slower, more careful). Free daily limit: 8 ideas and 40 replies per browser. Your ideas are saved in your browser."))}</p>
+  <div class="row" style="gap:8px;margin:0"><button type="button" class="btn primary" id="guideGo">${ic("play")}${esc(L("ابدأ الجولة التفاعلية","Start the interactive tour"))}</button><button type="button" class="btn" id="guideX">${esc(L("إغلاق","Close"))}</button></div>`;
+  $("#guideGo").onclick=()=>{$("#guideDlg").close();coachStart()};$("#guideX").onclick=()=>$("#guideDlg").close();$("#guideDlg").showModal()}
+if(matchMedia("(max-width:400px)").matches){const sh={en:"EN",id:"ID",msa:"فصحى"};[...$("#langSel").options].forEach(o=>{if(sh[o.value])o.textContent=sh[o.value]})}
+$("#guideBtn").onclick=openGuide;$("#guideBtn").setAttribute("aria-label",L("كيف أستعمل مقيل؟","How to use Maqil"));$("#guideBtn").title=L("كيف أستعمل مقيل؟","How to use Maqil");
+$("#text").addEventListener("input",()=>{if($("#text").value.trim().length>=15)coachEv("idea")});
+if(TOUR()!=="done"&&!location.hash)setTimeout(coachOffer,900);
+
+const JSTEPS=()=>[[L("اكتب فكرتك","Write your idea"),"#text"],[L("اضغط «انقدها»","Get the critique"),"#run"],[L("ردّ على اعتراض","Answer an objection"),"#debateCard"],[L("قيّم مقيل","Rate Maqil"),"#fbCard"]];
+// now: رقم الخطوة الحالية ١–٤ (٥ = انتهى كل شيء)
+$("#quota").onclick=e=>{e.stopPropagation();const pop=$("#qpop"),open=pop.classList.toggle("hidden")===false;$("#quota").setAttribute("aria-expanded",open)};
+document.addEventListener("click",e=>{if(!e.target.closest(".qwrap")){$("#qpop").classList.add("hidden");$("#quota").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#qpop").classList.add("hidden");$("#quota").setAttribute("aria-expanded","false")}});
+function journeyHTML(now){return `<ol class="journey" aria-label="${esc(L("خطوات التجربة","Steps"))}">${JSTEPS().map(([t,sel],k)=>{const n=k+1,st=n<now?"done":n===now?"now":"";
+  return `<li class="${st}" data-go="${sel}"${n===now?' aria-current="step"':""}><i>${n<now?"✓":EN_UI?n:"١٢٣٤"[k]}</i><span>${esc(t)}</span></li>`}).join("")}</ol>`}
+function journeyStart(){const j=$("#jStart");if(!j)return;const ready=$("#text").value.trim().length>=15,was=j.dataset.now;
+  j.outerHTML=journeyHTML(ready?2:1).replace('<ol class="journey"','<ol class="journey" id="jStart"');
+  if(ready&&was!=="2"){const r=$("#run");r.classList.remove("ready");void r.offsetWidth;r.classList.add("ready")}$("#jStart").dataset.now=ready?"2":"1"}
+document.addEventListener("click",e=>{const li=e.target.closest(".journey li[data-go]");if(!li)return;const t=$(li.dataset.go);if(!t)return;
+  t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});if(t.matches("textarea,button"))setTimeout(()=>t.focus({preventScroll:true}),350);
+  if(li.dataset.go==="#debateCard")setTimeout(()=>$("#say")?.focus({preventScroll:true}),400)});
+$("#text").addEventListener("input",journeyStart);journeyStart();
+const PAGE_T0=Date.now();let ideaT0=0,THINK=store.get("think")==="1";
+function paintThink(){const b=$("#thinkBtn");if(!b)return;b.setAttribute("aria-pressed",THINK?"true":"false");
+  b.querySelector("span").textContent=L("تفكير أعمق","Think deeper");b.title=THINK?L("مقيل يتأنّى في الرد (أبطأ وأدق). اضغط للرد السريع.","Maqil takes its time (slower, more careful). Press for fast replies."):L("الرد سريع الآن. اضغط ليتأنّى مقيل ويفكّر أعمق.","Fast replies now. Press to let Maqil think deeper.")}
+$("#text").addEventListener("input",()=>{if(!ideaT0)ideaT0=Date.now()});
+function openRate(id){const c=$("#fbCard"),dl=$("#rateDlg");if(!c||!dl||dl.open||!cur||cur.fb||cur.rateAsked||(id&&cur.id!==id)||document.querySelector("dialog[open]"))return;
+  if(document.activeElement===$("#say")&&$("#say").value.trim()){setTimeout(()=>openRate(id),5000);return}
+  cur.rateAsked=1;saveIdea(cur);
+  const ph=document.createElement("div");ph.id="fbPh";c.before(ph);$("#rateHost").appendChild(c);$("#rateLater").hidden=false;dl.showModal();
+  dl.addEventListener("close",()=>{$("#rateLater").hidden=true;const p=$("#fbPh");if(p){p.replaceWith(c);if(!cur?.fb){c.classList.remove("pulse");void c.offsetWidth;c.classList.add("pulse")}}else c.remove()},{once:true})}
+$("#run").onclick=async()=>{
+  stopDict();const text=$("#text").value.trim();const t0=ideaT0||Date.now();
+  if(text.length<15){setStatus(L("احكِ فكرتك بجملتين على الأقل.","Describe your idea in at least two sentences."));return}
+  coachEv("run");
+  const stop=startLive($("#run"),"#status",RUN_STAGES);let an="",pl="",j;
+  liveCard().innerHTML=`<small class="status">${L("مقيل يقرأ فكرتك…","Maqil is reading your idea…")}</small><div class="skel" style="width:45%;height:18px"></div><div class="skel"></div><div class="skel" style="width:92%"></div><div class="skel" style="width:70%"></div>`;
+  try{
+    try{j=await postStream("/api/run_stream",{text,dialect:lang(),share:shareOn()},o=>{
+        if(o.t==="delta"){if(o.stage==="plan")pl+=o.d;else an+=o.d;paintLive(an,pl)}})}
+    catch(e){if(!e.nostream)throw e;j=await post("/api/run",{text,dialect:lang(),share:shareOn()})}  // احتياط: بلا بثّ
+    stop();setStatus("");$("#live")?.remove();showQuota(j.quota);delete j.quota;j.refined=j.analysis.refined_idea||"";j.debate=[];j.totals=[j.analysis.total];j.t={start:t0,plan:Date.now(),open:PAGE_T0};ideaT0=0;
+    if(coach.on)coach.idea=j.id;saveIdea(j);$("#text").value="";store.set(DRAFT("start"),"");autoDir($("#text"));openWork(j);setTimeout(()=>coachEv("result"),250);
+  }catch(e){stop();$("#live")?.remove();setStatus(""+e.message)}
+};
+
+// ===== مساحة الفكرة =====
+function list(a,cls=""){return `<ul class="${cls}">${(a||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
+function refinedOf(d){const a=d.analysis||{};return d.refined||a.refined_idea||[a.one_liner,a.problem?.what&&(L("المشكلة: ","Problem: ")+a.problem.what),a.customer&&(L("العميل: ","Customer: ")+a.customer),a.who_pays&&(L("من يدفع: ","Who pays: ")+a.who_pays)].filter(Boolean).join("\n")}
+// ⓘ شفافية الدرجات: القاعدة ومصدرها العالمي (v0.4)
+function infoTip(k){const r=(META.rubric||{})[k];if(!r)return "";
+  return `<span class="info" tabindex="0" aria-label="${esc(L("كيف تُحسب؟","How is it scored?"))}">i<span class="tip"><b>${esc(r.source)}</b>${esc(EN_UI?T(RUBRIC_EN[k]||r.rule):r.rule)}</span></span>`}
+const label=k=>EN_UI?(EN[LABELS[k]]||LABELS[k]||k):(LABELS[k]||k);
+function spark(v){if(!v||v.length<2)return `<p class="sparknote"><i data-lucide='trending-up' class='ic'></i>${L("سيظهر هنا خط تطوّر الدرجة مع كل جولة نقاش.","Your score trend appears here after each debate round.")}</p>`;
+  // مقياس ثابت هادئ (نطاق ٤٠ نقطة على الأقل) كي لا يبدو فرق ٤ نقاط قفزة عمودية، والزمن يسير مع اتجاه القراءة
+  const W=300,H=74,pad=22,n=v.length,lo0=Math.min(...v),hi0=Math.max(...v),mid=(lo0+hi0)/2,span=Math.max(40,hi0-lo0+16),
+    lo=Math.max(0,Math.min(mid-span/2,100-span)),hi=lo+span,rtl=!EN_UI,
+    x=i=>{const t=pad+i*((W-2*pad)/(n-1));return rtl?W-t:t},y=t=>14+(1-(t-lo)/(hi-lo))*(H-34),
+    d=v[n-1]-v[0],col=d>0?"var(--c-green)":d<0?"var(--c-red)":"var(--muted-foreground)",
+    pts=v.map((t,i)=>`${x(i).toFixed(1)},${y(t).toFixed(1)}`).join(" "),
+    lab=i=>i===0?L("البداية","Start"):L("جولة "+i,"Round "+i),show=i=>n<=6||i===0||i===n-1;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("تطوّر الدرجة","Score trend")}: ${v.join(" ← ")}">
+    <line class="ax" x1="${pad}" x2="${W-pad}" y1="${H-18}" y2="${H-18}"/>
+    <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${v.map((t,i)=>`<circle cx="${x(i)}" cy="${y(t)}" r="${i===n-1?4.5:3.5}" fill="${i===n-1?col:"var(--card,#fff)"}" stroke="${col}" stroke-width="2"/>`+
+      (show(i)?`<text class="v" x="${x(i)}" y="${y(t)-8}" text-anchor="middle">${t}%</text><text x="${x(i)}" y="${H-4}" text-anchor="middle" direction="${rtl?"rtl":"ltr"}">${lab(i)}</text>`:"")).join("")}
+  </svg>`}
+function markScroll(){document.querySelectorAll(".scrollwrap").forEach(w=>{const s=w.querySelector(".scroll");w.classList.toggle("noscroll",!s||s.scrollHeight<=s.clientHeight+2)})}
+
+function openWork(d){
+  if(location.hash!=="#i="+d.id)history.pushState(null,"","#i="+d.id);
+  cur=d;closeDrawer();$("#start").classList.add("hidden");$("#work").classList.remove("hidden");
+  renderWork();renderHist();window.scrollTo({top:0,behavior:"smooth"});scrollIdeaToEnd(false);
+  animateScores(null);
+  setTimeout(()=>nudge($("#debateCard"),L("ناقش فكرتك ودافع عنها","Debate and defend your idea")),1800);setTimeout(coachNav,60);
+  endTour();
+}
+
+// حركة هادفة: الأشرطة تمتلئ من قيمتها السابقة (أو من الصفر)، ورقم الجدوى يُعدّ — تُري المستخدم ما تغيّر
+function animateScores(prevW,prevT){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  document.querySelectorAll(".bar i").forEach((b,i)=>{const w=b.style.width;b.style.transition="none";b.style.width=prevW?.[i]??"0%";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition="";b.style.width=w}))});
+  const rb=document.querySelector(".ring b");if(!rb)return;const node=rb.firstChild,end=parseInt(node.nodeValue)||0,start=prevT??0,t0=performance.now();
+  (function step(now){const k=Math.min(1,(now-t0)/700),e=1-Math.pow(1-k,3);node.nodeValue=Math.round(start+(end-start)*e)+"%";if(k<1)requestAnimationFrame(step)})(t0);
+}
+function showStart(){if(location.hash)history.pushState(null,"",location.pathname+location.search);cur=null;closeDrawer();$("#work").classList.add("hidden");$("#start").classList.remove("hidden");$("#nudge").classList.remove("on");nudgeObs?.disconnect();renderHist();window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#text").focus(),300);coachNav();journeyStart()}
+$("#newIdea").onclick=showStart;$("#home").onclick=showStart;
+$("#home").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showStart()}};
+
+function renderWork(){
+  const d=cur,a=d.analysis,p=d.plan,sc=d.scores||a.scores,tot=d.total??a.total,prevSc=d.prevScores||{};
+  const scores=Object.entries(sc).map(([k,v])=>{const dl=prevSc[k]!=null?v-prevSc[k]:0;
+    return `<div class="score"><span>${esc(label(k))}${infoTip(k)}</span><div class="bar lv-${v<=2?"lo":v===3?"mid":"hi"}"><i style="width:${v*20}%"></i></div><b class="lv-${v<=2?"lo":v===3?"mid":"hi"}">${v}/5 ${dl?`<span class="delta ${dl>0?"up":"down"}">${dl>0?"▲":"▼"}${Math.abs(dl)}</span>`:""}</b></div>`}).join("");
+  const risks=(a.risks||[]).map(r=>`<div class="risk"><span>${esc(r.risk)}<br><small class="status">${esc(r.mitigation)}</small></span><span class="pill sev-${(+r.probability||0)*(+r.impact||0)>=15?"hi":(+r.probability||0)*(+r.impact||0)>=8?"mid":"lo"}" title="الاحتمالية × الأثر">${+r.probability||0}×${+r.impact||0}</span></div>`).join("");
+  const week=(p.week_plan||[]).map(w=>`<li><b>${esc(w.day)}:</b> ${esc(w.task)}</li>`).join("");
+  const vars=(p.close_variants||[]).map(v=>`<li><b>${esc(v.name)}</b> — ${esc(v.change)}</li>`).join("");
+  const checkins=(d.checkins||[]).map(c=>`<li><small class="status">${esc(c.at)}</small> ${esc(c.reply.progress)} — <b>${esc(c.reply.next_step)}</b></li>`).join("");
+  const deb=d.debate||[],rounds=deb.filter(m=>m.role==="user").length,lastCh=d.lastChanges||[];
+  const t=Math.max(0,Math.min(100,+tot||0)),first=d.totals?.[0]??t,diff=t-first;
+  $("#work").innerHTML=`${journeyHTML(d.fb?5:(d.debate||[]).some(m=>m.role==="user")?4:3)}
+  <div class="work">
+    <div>
+      <div class="card" id="ideaCard">
+        <h2 class='tone-blue'><i data-lucide='file-text' class='ic'></i>فكرتك</h2>
+        <div class="scrollwrap"><div class="scroll ideabox" id="ideabox">
+          <div id="rawWrap"><div class="raw" id="rawView" data-raw></div></div>
+          <div class="sep"><i data-lucide='sparkles' class='ic'></i>الفكرة بعد النقاش، ويحدّثها مقيل</div>
+          <div class="refined" id="refinedView" data-raw></div>
+          ${lastCh.length?`<ul class="changes">${lastCh.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
+        </div></div>
+        <div class="tools">
+          <button id="editRaw" class="btn"><i data-lucide='pencil' class='ic'></i>عدّل نصّي الأصلي</button>
+          <button class="btn soon" disabled><i data-lucide='file-down' class='ic'></i>صدّر PDF <span class="badge">قريباً</span></button>
+          <button class="btn soon" disabled><i data-lucide='alarm-clock' class='ic'></i>ذكّرني بخطوتي <span class="badge">قريباً</span></button>
+        </div>
+        <label class="share-row"><input type="checkbox" class="switch share-sw" id="share4" role="switch" checked><span class="txt">شارك فكرتي لتحسين مقيل<small>بدون اسمك. أوقفها متى شئت من هنا أو من السجل الجانبي.</small></span></label>
+      </div>
+
+      <div class="card primary" id="debateCard">
+        <h2 class='tone-orange'><i data-lucide='swords' class='ic'></i>دافع عن فكرتك</h2>
+        <p class="sub">ردّ على مقيل كما تردّ في المجلس. الحجة القوية تحدّث فكرتك ودرجاتها، والكلام بلا دليل لا يغيّر شيئاً.</p>
+        <div class="scrollwrap"><div class="scroll chat" id="chat"></div></div>
+        <div class="chips" id="chips"></div>
+        <div class="cbox"><textarea id="say" rows="1" aria-label="ردّك على مقيل" name="reply" autocomplete="off" data-autodir placeholder="اكتب ردّك على مقيل…"></textarea><div class="cbar"><button id="thinkBtn" class="btn think" type="button" aria-pressed="false"><i data-lucide='brain' class='ic'></i><span></span></button><div class="cact"><button id="recSay" class="btn icon mic" type="button" aria-label="تكلّم بدل الكتابة" title="تكلّم بدل الكتابة"><i data-lucide='mic' class='ic'></i></button><button id="send" aria-label="أرسل" title="أرسل (Enter)" class="btn primary send-round"><i data-lucide='arrow-up' class='ic'></i></button></div></div></div>
+        <span id="dstatus" class="status live-status" role="status" aria-live="polite"></span><p class="qlow hidden" id="qlowDeb"></p>
+      </div>
+
+      <div class="grid2">
+        <div class="card quiet"><h2 class='tone-green'><i data-lucide='calendar-days' class='ic'></i>خطة الأسبوع</h2><ul>${week}</ul>
+          <h3>اسأل ٣ أشخاص حقيقيين</h3>${list(p.ask_three_people)}
+          <details><summary>أصغر نسخة والتكلفة</summary><p><b>أصغر نسخة:</b> ${esc(p.smallest_version)}</p><p><b>التكلفة:</b> ${esc(p.cost_estimate)}</p>${list(p.no_funding_path)}</details></div>
+        <div class="card quiet"><h2 class='tone-amber'><i data-lucide='triangle-alert' class='ic'></i>المخاطر</h2>${risks||'<p class="status">لا مخاطر مسجّلة.</p>'}
+          <details><summary>أسئلة يجب أن تجيب عنها</summary>${list(a.missing_questions)}<h3>افتراضات لم تثبت</h3>${list(a.assumptions)}</details>
+          <details><summary>تعديلات قريبة من فكرتك</summary><ul>${vars}</ul></details></div>
+      </div>
+
+      <details class="card fold"${(d.checkins||[]).length?" open":""}><summary><h2><i data-lucide='trending-up' class='ic'></i>المتابعة الأسبوعية <small class="fold-hint">${L("بعد أن تنفّذ خطوتك","after you act on your step")}</small></h2></summary>
+        <ul>${checkins}</ul>
+        <textarea id="ck" aria-label="ماذا فعلت منذ آخر مرة" name="progress" autocomplete="off" data-autodir placeholder="ماذا فعلت منذ آخر مرة؟ (بصدق)" style="min-height:80px"></textarea>
+        <div style="margin-top:10px"><button id="ckb" class="btn primary big">سجّل تقدّمي</button></div><span id="cks" class="status live-status" role="status" aria-live="polite"></span></details>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <div class="dash">
+          <div class="ring ${t<50?"lv-lo":t<70?"lv-mid":"lv-hi"}" style="background:conic-gradient(var(--lv) ${t}%,var(--well) 0)" title="${esc(L("الجدوى المبدئية = متوسط الدرجات الخمس بأوزان متساوية (كل درجة من ٥)","Early viability = the average of the five scores, equal weights (each out of 5)"))}"><b>${t}%<small>الجدوى المبدئية</small></b></div>
+          <div style="flex:1;min-width:0"><h2>${esc(a.title)}</h2>
+            <div class="tiles">
+              <div class="tile"><b>${rounds}</b><span>جولات</span></div>
+              <div class="tile"><b>${(a.devils_advocate||[]).length}</b><span>اعتراضات</span></div>
+              <div class="tile"><b class="${diff>0?"delta up":diff<0?"delta down":""}" style="font-size:18px">${diff>0?"+":""}${diff}</b><span>منذ البداية</span></div>
+            </div></div>
+        </div>
+        ${spark(d.totals)}
+        ${scores}
+        <div class="today"><small><i data-lucide='circle-check' class='ic'></i>خطوتك اليوم (خلال ساعة)</small><div>${esc(p.first_step_today)}</div></div>
+        ${d.fb?"":`<button type="button" class="rate-link" id="rateLink"><i data-lucide="star" class="ic"></i>${L("هل أفادك النقد؟ قيّمه في ٥ ثوانٍ","Was this useful? Rate it in 5 seconds")}</button>`}
+      </div>
+      <div class="card">
+        <div class="good"><b><i data-lucide='thumbs-up' class='ic'></i>أقوى نقطة:</b> ${esc(a.strongest_point)}</div>
+        <h2 class="tone-red" style="margin-top:18px"><i data-lucide='flame' class='ic'></i>محامي الشيطان</h2><p class="sub">أقوى ما يُقال ضد فكرتك. ردّ عليها لتقوّيها وترتفع درجاتك.</p><div class="devil">${list(a.devils_advocate)}</div><button id="goDebate" class="btn devil-cta go" type="button"><i data-lucide='swords' class='ic'></i>ردّ على الاعتراضات</button>
+      </div>
+      <div class="card fb" id="fbCard">
+        <h2 class="tone-amber" style="margin-bottom:2px"><i data-lucide='star' class='ic'></i>${L("قيّم مقيل","Rate Maqil")}</h2>
+        <p class="sub fb-sub">${L("اختر النجوم، واكتب سطراً إن أحببت، ثم أرسل. نقرأ كل ملاحظة ونحسّن بها مقيل.","Pick the stars, add a line if you like, then send. We read every note.")}</p>
+        <div class="stars" id="stars" role="radiogroup" aria-label="${L("التقييم من ٥","Rating out of 5")}">${[1,2,3,4,5].map(i=>`<button class="star" data-v="${i}" role="radio" aria-checked="false" aria-label="${i} ${L("من ٥","of 5")}" type="button"><i data-lucide="star"></i></button>`).join("")}</div>
+        <span class="fb-l" id="easeL">${L("كم كانت التجربة سهلة؟","How easy was it?")}</span>
+        <div class="ease" id="ease" role="radiogroup" aria-labelledby="easeL">${[1,2,3,4,5].map(i=>`<button type="button" data-v="${i}" role="radio" aria-checked="false">${EN_UI?i:"١٢٣٤٥"[i-1]}</button>`).join("")}</div>
+        <div class="ease-cap"><span>${L("صعبة","Hard")}</span><span>${L("سهلة جداً","Very easy")}</span></div>
+        <label class="fb-l" for="fbLike">${L("ما الذي أعجبك؟","What did you like?")} <small>${L("اختياري","optional")}</small></label>
+        <textarea id="fbLike" rows="2" name="liked" autocomplete="off" data-autodir placeholder="${L("اكتب هنا… مثلاً: الاعتراضات كانت واقعية","Type here… e.g. the objections felt real")}"></textarea>
+        <label class="fb-l" for="fbBad">${L("أين تعثّرت أو ما الذي لم تفهمه؟","Where did you get stuck or confused?")} <small>${L("اختياري","optional")}</small></label>
+        <textarea id="fbBad" rows="2" name="disliked" autocomplete="off" data-autodir placeholder="${L("اكتب هنا… مثلاً: لم أفهم معنى الدرجة","Type here… e.g. I didn't get what the score means")}"></textarea>
+        <div style="margin-top:12px"><button id="fbSend" class="btn primary big" style="font-size:15px;padding:10px;width:100%"><i data-lucide="send" class="ic"></i>${L("أرسل تقييمي","Send my rating")}</button></div>
+        <span id="fbStatus" class="status live-status" role="status" aria-live="polite"></span>
+        <button type="button" class="rate-later" id="rateLater" hidden>${L("لاحقاً","Later")}</button>
+      </div>
+    </div>
+  </div>`;
+  $("#rawView").textContent=d.text||"";$("#refinedView").textContent=refinedOf(d);
+  renderChat();bindFeedback();markScroll();
+  $("#ideabox").addEventListener("scroll",markScroll,{once:true});
+  $("#editRaw").onclick=editRaw;
+  $("#goDebate").onclick=()=>{coachEv("debate");$("#debateCard").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#say")?.focus({preventScroll:true}),450)};
+  $("#send").onclick=()=>{stopDict();sendDebate($("#say").value)};paintThink();qLow();
+  $("#thinkBtn").onclick=()=>{THINK=!THINK;store.set("think",THINK?"1":"0");paintThink()};
+  $("#recSay").onclick=()=>startDict($("#say"),$("#recSay"),x=>setStatus(x,"#dstatus"));growTA($("#say"));
+  $("#say").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendDebate($("#say").value)}});
+  $("#ckb").onclick=async()=>{
+    const tx=$("#ck").value.trim(); if(!tx) return;
+    const stop=startLive($("#ckb"),"#cks",EN_UI?[[0,T("Reviewing your progress")],[15,T("Writing your next step")]]:[[0,"أراجع تقدّمك"],[15,"أكتب خطوتك التالية"]]);
+    try{const j=await post("/api/checkin",{idea:{dialect:d.dialect,analysis:{title:a.title},plan:p},text:tx});stop();
+      d.checkins=[...(d.checkins||[]),j];saveIdea(d);renderWork();}catch(e){stop();setStatus(""+e.message,"#cks")}
+  };
+}
+function bindFeedback(){
+  $("#rateLink")?.addEventListener("click",()=>{const c=$("#fbCard");c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("pulse");void c.offsetWidth;c.classList.add("pulse");setTimeout(()=>$("#stars .star")?.focus({preventScroll:true}),500)});
+  const d=cur;let v=d.fb?.rating||0,ez=d.fb?.ease||0;
+  const paintE=()=>document.querySelectorAll("#ease button").forEach(b=>{const on=+b.dataset.v===ez;b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")});paintE();
+  document.querySelectorAll("#ease button").forEach(b=>b.onclick=()=>{ez=+b.dataset.v;paintE()});
+  if($("#rateLater"))$("#rateLater").onclick=()=>$("#rateDlg").close();
+  const paint=()=>document.querySelectorAll("#stars .star").forEach(s=>{const on=+s.dataset.v<=v;s.classList.toggle("on",on);s.setAttribute("aria-checked",+s.dataset.v===v?"true":"false")});paint();
+  document.querySelectorAll("#stars .star").forEach(s=>s.onclick=()=>{v=+s.dataset.v;paint();if(!$("#fbLike").value&&!$("#fbBad").value){setStatus(L("رائع! اكتب سطراً لماذا (اختياري) ثم اضغط «أرسل تقييمي».","Great! Add a line why (optional), then press “Send my rating”."),"#fbStatus");$("#fbLike").focus({preventScroll:true})}});
+  const thx=L("✓ وصل تقييمك، شكراً لك ","✓ Rating received, thank you "),upd=L("حدّث تقييمي","Update my rating");
+  if(d.fb){$("#fbLike").value=d.fb.liked||"";$("#fbBad").value=d.fb.disliked||"";setStatus(thx,"#fbStatus");$("#fbSend").textContent=upd}
+  $("#fbSend").onclick=async()=>{const liked=$("#fbLike").value.trim(),disliked=$("#fbBad").value.trim();
+    if(!v&&!ez&&!liked&&!disliked){setStatus(L("اختر النجوم أو اكتب ملاحظة.","Pick stars or write a note."),"#fbStatus");return}
+    const stop=startLive($("#fbSend"),"#fbStatus",[[0,L("أرسل تقييمك","Sending your rating")]]);
+    try{const t=d.t||{},now=Date.now(),sec=x=>x&&t.start?Math.round((x-t.start)/1000):null;
+      const meta={sec_to_plan:sec(t.plan),sec_to_reply:sec(t.reply),sec_total:sec(now),sec_since_open:t.open?Math.round((now-t.open)/1000):null,
+        turns:(d.debate||[]).filter(m=>m.role==="ai").length,device:innerWidth<=640?"mobile":"desktop",ui:UI,from_popup:$("#rateDlg").open};
+      await post("/api/feedback",{idea_id:d.id,title:d.analysis.title,rating:v,ease:ez,liked,disliked,meta},20000);stop();
+      d.fb={rating:v,ease:ez,liked,disliked};saveIdea(d);const jw=$("#work>.journey");if(jw)jw.outerHTML=journeyHTML(5);setStatus(thx,"#fbStatus");$("#fbSend").textContent=upd;
+      if($("#rateDlg").open)setTimeout(()=>$("#rateDlg").close(),1300)}
+    catch(e){stop();setStatus(""+e.message,"#fbStatus")}};
+}
+function scrollIdeaToEnd(highlight){const b=$("#ideabox");if(!b)return;b.scrollTop=b.scrollHeight;if(highlight){b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash")}markScroll()}
+
+// تنسيق آمن لرد مقيل: الجداول تصير نقاطاً، ويُسمح بالتعداد و**التغليظ** فقط (النص مُهرَّب أولاً)
+function fmt(s){const raw=esc(s).split(/\n/),sep=x=>/^\|?[\s:|-]{3,}\|?$/.test((x||"").trim()),lines=raw.filter((l,i)=>!(/^\|.*\|$/.test(l.trim())&&sep(raw[i+1])));let out="",list=null;
+  const close=()=>{if(list){out+=`</${list}>`;list=null}};
+  for(let l of lines){l=l.trim();if(/^\|?[\s:|-]{3,}\|?$/.test(l))continue;
+    if(/^\|.*\|$/.test(l)){const c=l.split("|").map(x=>x.trim()).filter(Boolean);l="- "+c[0]+(c.length>1?": "+c.slice(1).join("، "):"")}
+    const m=l.match(/^(?:[-•*]|(\d+)[.)])\s+(.*)/);
+    if(m){const tag=m[1]?"ol":"ul";if(list!==tag){close();list=tag;out+=`<${tag}>`}out+=`<li>${m[2]}</li>`;continue}
+    close();l=l.replace(/^#+\s*/,"");if(l)out+=`<p>${l}</p>`}
+  close();return out.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+
+function renderChat(){
+  const d=cur,a=d.analysis,deb=d.debate||[];
+  let h=`<div class="msg ai"><b>مقيل:</b> قرأت فكرتك. هذي أقوى اعتراضاتي عليها، ردّ على أي واحد منها:${list(a.devils_advocate)}</div>`;
+  for(const m of deb){
+    if(m.role==="user")h+=`<div class="msg me">${esc(m.text)}</div>`;
+    else if(m.role==="sys")h+=`<div class="msg sys">${esc(m.text)}</div>`;
+    else h+=`<div class="msg ai">${m.verdict?`<span class="verdict ${/لم|not|Not/i.test(m.verdict)?"no":/جزئ|part/i.test(m.verdict)?"part":"yes"}">${esc(m.verdict)}</span>`:""}${fmt(m.text)}</div>`;
+  }
+  $("#chat").innerHTML=h;$("#chat").scrollTop=$("#chat").scrollHeight;
+  const last=[...deb].reverse().find(m=>m.role==="ai");
+  const sug=last?.suggestions?.length?last.suggestions:(a.devils_advocate||[]).slice(0,3).map(x=>L("بخصوص «","About “")+x.slice(0,60)+(x.length>60?"…":"")+L("»: ","”: "));
+  $("#chips").innerHTML=sug.map(s=>`<button class="chip" type="button" title="${esc(s)}">${esc(s.length>90?s.slice(0,90)+"…":s)}</button>`).join("");
+  document.querySelectorAll("#chips .chip").forEach((c,i)=>c.onclick=()=>{const s=sug[i];
+    if(s.endsWith(": ")){$("#say").value=s;autoDir($("#say"));$("#say").focus()}else sendDebate(s)});
+  markScroll();
+}
+
+async function sendDebate(msg,sysNote){
+  msg=(msg||"").trim();if(!msg||!cur||$("#send")?.disabled)return;const d=cur;
+  const hist=(d.debate||[]).filter(m=>m.role!=="sys").map(m=>({role:m.role,text:m.text}));
+  d.debate=[...(d.debate||[]),sysNote?{role:"sys",text:sysNote}:{role:"user",text:msg}];
+  $("#say").value="";store.set(DRAFT(d.id),"");autoDir($("#say"));growTA($("#say"));endTour();renderChat();
+  const stop=startLive($("#send"),"#dstatus",DEB_STAGES);
+  const th=document.createElement("div");th.className="msg ai thinking";$("#chat").appendChild(th);$("#chat").scrollTop=$("#chat").scrollHeight;
+  const th0=Date.now(),tick=()=>{th.innerHTML=ic(THINK?"brain":"pen-line")+esc((THINK?L("يفكّر بعمق","Thinking deeply"):L("يكتب","Writing"))+"… "+Math.round((Date.now()-th0)/1000)+L("ث","s"))};tick();
+  const tmr=setInterval(tick,1000),kill=()=>{clearInterval(tmr);th.remove()};
+  const body={dialect:lang(),history:hist,message:msg,share:shareOn(),think:THINK,
+      idea:{id:d.id,text:d.text,raw_prev:d.raw_prev||"",refined:refinedOf(d),scores:d.scores||d.analysis.scores,devils_advocate:d.analysis.devils_advocate}};
+  try{
+    let j,acc="",bub=null;
+    try{j=await postStream("/api/debate_stream",body,o=>{if(o.t!=="delta")return;acc+=o.d;const r=pStr(acc,"reply");if(r==null)return;
+        if(!bub){kill();bub=document.createElement("div");bub.className="msg ai typing caret";$("#chat").appendChild(bub)}
+        bub.innerHTML=fmt(r);$("#chat").scrollTop=$("#chat").scrollHeight})}
+    catch(e){if(!e.nostream)throw e;j=await post("/api/debate",body)}  // احتياط: بلا بثّ
+    kill();stop();showQuota(j.quota);
+    d.prevScores=d.scores||d.analysis.scores;d.scores=j.scores;d.total=j.total;d.refined=j.refined_idea;d.lastChanges=j.changes;d.raw_prev="";
+    d.totals=[...(d.totals||[d.analysis.total]),j.total];
+    d.debate.push({role:"ai",text:j.reply,verdict:j.verdict,suggestions:j.suggestions,at:j.at});if(d.t&&!d.t.reply)d.t.reply=Date.now();setTimeout(()=>coachEv("reply"),600);
+    const prevW=[...document.querySelectorAll(".bar i")].map(b=>b.style.width),prevT=d.totals?.[d.totals.length-2];
+    saveIdea(d);renderWork();renderHist();scrollIdeaToEnd(true);animateScores(prevW,prevT);
+    if(!d.fb&&!d.rateAsked){const id=d.id;setTimeout(()=>openRate(id),9000)}
+    $("#chat").lastElementChild?.scrollIntoView({block:"nearest",behavior:"smooth"});
+    if(j.changes?.length)nudge($("#ideaCard"),L("فكرتك تحدّثت","Your idea was updated"),true);
+  }catch(e){kill();stop();d.debate.pop();saveIdea(d);renderChat();setStatus(""+e.message,"#dstatus");if(!sysNote)$("#say").value=msg}
+}
+
+function editRaw(){
+  const d=cur,w=$("#rawWrap");
+  w.innerHTML=`<textarea id="rawEdit" data-autodir style="min-height:110px"></textarea><div class="row" style="margin-top:8px"><button id="rawSave" class="btn primary">احفظ وأعد الفهم</button><button id="rawCancel" class="btn">إلغاء</button></div>`;
+  $("#rawEdit").value=d.text||"";$("#ideabox").scrollTop=0;$("#rawEdit").focus();$("#editRaw").classList.add("hidden");
+  $("#rawCancel").onclick=()=>renderWork();
+  $("#rawSave").onclick=()=>{const nv=$("#rawEdit").value.trim();if(!nv||nv===d.text){renderWork();return}
+    d.raw_prev=d.text;d.text=nv;saveIdea(d);renderWork();
+    sendDebate(L("عدّلتُ نصّي الأصلي للفكرة. أعد فهمها على النص الجديد، وحدّث الفكرة الموضّحة والدرجات إن لزم.","I edited my original idea text. Re-read it and update the clarified idea and scores if needed."),
+      L("عدّلتَ نصّك الأصلي، ومقيل يعيد الفهم","You edited your original text; Maqil is re-reading it"))};
+}
+
+// ===== التخزين في المتصفح + السجل =====
+function allIdeas(){try{return JSON.parse(localStorage.getItem("maqil.ideas")||"[]")}catch(e){return []}}
+function saveIdea(d){const l=allIdeas().filter(x=>x.id!==d.id);l.unshift(d);try{localStorage.setItem("maqil.ideas",JSON.stringify(l.slice(0,100)))}catch(e){setStatus(L("تعذّر الحفظ في المتصفح (وضع خاص؟)","Couldn't save in this browser (private mode?)"))}renderHist()}
+function libMsg(t){$("#libStatus").textContent=t}
+function mergeIdeas(list){let n=0;for(const d of list){if(d&&d.id&&d.analysis&&d.plan){if(!allIdeas().some(x=>x.id===d.id))n++;saveIdea(d)}}return n}
+function decodeCode(t){t=t.trim();if(t.startsWith("MAQIL1:")){const b=atob(t.slice(7).replace(/-/g,"+").replace(/_/g,"/"));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}return JSON.parse(t)}
+$("#exportBtn").onclick=()=>{const l=allIdeas();if(!l.length){libMsg(L("لا أفكار لحفظها بعد.","No ideas to save yet."));return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"maqil",v:2,ideas:l},null,1)],{type:"application/json"}));
+  a.download=`maqil-ideas-${new Date().toISOString().slice(0,10)}.json`;a.click();libMsg(L(`✓ حُفظت ${l.length} فكرة في ملف.`,`✓ Saved ${l.length} ideas to a file.`,`✓ ${l.length} ide disimpan ke file.`))};
+$("#restoreBtn").onclick=()=>$("#restoreFile").click();
+$("#restoreFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());const n=mergeIdeas(Array.isArray(j)?j:(j.ideas||[]));libMsg(L(`✓ استُرجعت ${n} فكرة جديدة.`,`✓ Restored ${n} new ideas.`,`✓ ${n} ide baru dipulihkan.`))}catch(err){libMsg(L("الملف غير صالح.","Invalid file."))}e.target.value=""};
+$("#importBtn").onclick=()=>$("#importBox").classList.toggle("hidden");
+$("#importDo").onclick=()=>{try{const d=decodeCode($("#importText").value);const n=mergeIdeas([d]);$("#importText").value="";$("#importBox").classList.add("hidden");libMsg(n?L("✓ أُضيفت الفكرة.","✓ Idea added."):L("الفكرة موجودة أصلاً.","Idea already exists."));openWork(d)}catch(e){libMsg(L("الرمز غير صالح؛ انسخه كاملاً (يبدأ بـ MAQIL1:).","Invalid code; copy all of it (starts with MAQIL1:)."))}};
+$("#copyMcp").onclick=async()=>{try{await navigator.clipboard.writeText($("#mcpUrl").textContent);$("#copyMcp").textContent=L("✓ نُسخ","✓ Copied")}catch(e){$("#copyMcp").textContent=L("انسخه يدوياً","Copy it manually")}};
+function renderHist(){
+  const l=allIdeas();
+  $("#hist").innerHTML=l.length?l.map(i=>`<button class="hist ${cur&&cur.id===i.id?"on":""}" data-id="${esc(i.id)}" type="button"><span class="pct">${+(i.total??i.analysis.total)||0}%</span><b>${esc(i.analysis.title)}</b><small>${esc(String(i.created||"").slice(0,10))}، ${(i.debate||[]).filter(m=>m.role==="user").length} ${L("جولة نقاش","debate rounds")}</small></button>`).join("")
+    :`<p class="status" style="padding:8px;font-size:13px">لا أفكار بعد. اكتب فكرتك الأولى وستظهر هنا.</p>`;
+  document.querySelectorAll("#hist .hist").forEach(b=>b.onclick=()=>{const d=allIdeas().find(x=>x.id===b.dataset.id);if(d)openWork(d)});
+}
+renderHist();
+// ===== v0.11: الاستعادة بعد تحديث الصفحة: الفكرة المفتوحة + المسودات غير المرسلة =====
+function restoreFromHash(){const m=location.hash.match(/^#i=([\w-]+)/),d=m&&allIdeas().find(x=>x.id===m[1]);
+  if(d){if(cur?.id!==d.id)openWork(d)}else if(cur)showStart()}
+window.addEventListener("popstate",restoreFromHash);
+const DRAFT=k=>"draft."+k;
+document.addEventListener("input",e=>{const id=e.target.id;if(id==="text")store.set(DRAFT("start"),e.target.value);else if(id==="say"&&cur)store.set(DRAFT(cur.id),e.target.value)});
+function restoreDrafts(){const s=store.get(DRAFT("start"));if(s&&!$("#text").value){$("#text").value=s;autoDir($("#text"));growTA($("#text"))}
+  if(cur&&$("#say")){const d=store.get(DRAFT(cur.id));if(d&&!$("#say").value){$("#say").value=d;autoDir($("#say"));growTA($("#say"))}}}
+new MutationObserver(()=>{if(cur&&$("#say")&&!$("#say").dataset.r){$("#say").dataset.r="1";restoreDrafts()}}).observe(document.body,{childList:true,subtree:true});
+restoreFromHash();restoreDrafts();
+window.addEventListener("resize",markScroll);
+</script>
+</body>
+</html>

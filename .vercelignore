@@ -1,0 +1,5 @@
+.env
+data/
+docs/
+run.ps1
+requirements-local.txt
