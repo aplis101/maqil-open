@@ -682,6 +682,12 @@ details.fold[open]>summary h2::after{transform:rotate(-135deg)}
 .qpop .qn{margin:4px 0 0;font-size:12px;color:var(--muted-foreground)}
 .qlow{margin:8px 0 0;font-size:13px;color:var(--c-amber);display:flex;gap:6px;align-items:center}.qlow.hidden{display:none}
 @media (max-width:640px){.qpop{position:fixed;top:60px;left:12px;right:12px;width:auto;inset-inline-end:auto}}
+/* v0.16.1 رأس الجوال: الاسم لا ينكمش تحت الدائرة، واللغة باسم قصير */
+@media (max-width:640px){.brand>div{flex:none}.qwrap{flex:none}#langSel{min-width:64px;flex:0 1 auto}}
+@media (max-width:640px){#themeBtn{display:none}}
+@media (min-width:641px){#themeSec{display:none}}
+@media (max-width:330px){.brand h1{display:none}}
+@media (max-width:340px){.brand .logo{flex:none;width:26px}#langSel{min-width:58px;font-size:12px!important;padding:0 2px}header .btn.icon{width:32px}}
 </style>
 <script>/* الثيم الأبيض افتراضياً قبل أول رسم، واختيار المستخدم محفوظ */try{const t=localStorage.getItem("maqil.theme")||"light";if(t!=="auto")document.documentElement.dataset.theme=t;const a=localStorage.getItem("maqil.accent");if(a&&a!=="neutral")document.documentElement.dataset.accent=a}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
@@ -810,6 +816,7 @@ details.fold[open]>summary h2::after{transform:rotate(-135deg)}
 <dialog id="settings"><div class="dlg">
   <div class="dlg-head"><h2 style="margin:0"><i data-lucide="settings" class="ic"></i>الإعدادات</h2><button id="closeSettings" class="btn icon" aria-label="إغلاق">✕</button></div>
   <div id="serverOk" class="ok-banner hidden"><i data-lucide="circle-check" class="ic"></i><b>لا تحتاج شيئاً هنا:</b> مقيل يعمل الآن بدون مفتاح. هذه الإعدادات اختيارية لمن يريد نموذجاً معيّناً أو حدوداً أوسع.</div>
+  <div id="themeSec" class="sec"></div>
   <div class="sec">
     <h3>١. مفتاحك الخاص <span class="status">(اختياري)</span></h3>
     <p id="keyNote" class="status" style="margin:0 0 6px">يُحفظ <b>في متصفحك فقط</b>، ويُرسل مع كل طلب إلى المزوّد مباشرة دون أن يُخزَّن عندنا.</p>
@@ -1042,7 +1049,8 @@ function showGuide(){const p=$("#provider").value,g=GUIDES[p];$("#guide").innerH
   $("#models").innerHTML=g.models.map(m=>`<option value="${m}">`).join("");$("#model").placeholder=L("الافتراضي: ","Default: ")+g.models[0];
   const cloud=document.querySelector('input[name=stt]:checked').value==="cloud";$("#sttKeyBox").classList.toggle("hidden",!cloud||p==="groq")}
 function openSettings(){const c=cfg();$("#provider").value=c.provider;$("#key").value=c.key;$("#model").value=c.model;$("#sttKey").value=c.sttKey;
-  document.querySelector(`input[name=stt][value=${c.stt}]`).checked=true;showGuide();syncShare();$("#settings").showModal()}
+  document.querySelector(`input[name=stt][value=${c.stt}]`).checked=true;showGuide();syncShare();themeSec();$("#settings").showModal()}
+function themeSec(){const th=store.get("theme")||"light",box=$("#themeSec");box.innerHTML=`<h3>${L("المظهر","Theme")}</h3><div class="seg2">${[["light","sun",L("فاتح","Light")],["dark","moon",L("داكن","Dark")],["auto","monitor",L("تلقائي","Auto")]].map(([v,i,n])=>`<button type="button" data-th="${v}" aria-pressed="${th===v}">${ic(i)}${n}</button>`).join("")}</div>`;box.querySelectorAll("[data-th]").forEach(x=>x.onclick=()=>{store.set("theme",x.dataset.th);applyTheme(x.dataset.th);box.querySelectorAll("[data-th]").forEach(y=>y.setAttribute("aria-pressed",y===x))})}
 $("#openSettings").onclick=openSettings;$("#closeSettings").onclick=()=>$("#settings").close();
 $("#settings").addEventListener("click",e=>{if(e.target!==$("#settings"))return;const r=$("#settings").getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("#settings").close()});
@@ -1252,7 +1260,7 @@ function openGuide(){const h=$("#guideHost");
   <p class="gnote">${esc(L("زر «تفكير أعمق» في خانة الرد يجعل مقيل يتأنّى في الرد (أبطأ وأدق). الحد اليومي المجاني: ٨ أفكار و٤٠ ردّاً لكل متصفح. أفكارك محفوظة في متصفحك.","The “Think deeper” button in the reply box makes Maqil take its time (slower, more careful). Free daily limit: 8 ideas and 40 replies per browser. Your ideas are saved in your browser."))}</p>
   <div class="row" style="gap:8px;margin:0"><button type="button" class="btn primary" id="guideGo">${ic("play")}${esc(L("ابدأ الجولة التفاعلية","Start the interactive tour"))}</button><button type="button" class="btn" id="guideX">${esc(L("إغلاق","Close"))}</button></div>`;
   $("#guideGo").onclick=()=>{$("#guideDlg").close();coachStart()};$("#guideX").onclick=()=>$("#guideDlg").close();$("#guideDlg").showModal()}
-if(matchMedia("(max-width:400px)").matches){const sh={en:"EN",id:"ID",msa:"فصحى"};[...$("#langSel").options].forEach(o=>{if(sh[o.value])o.textContent=sh[o.value]})}
+if(matchMedia("(max-width:640px)").matches){const sh={en:"EN",id:"ID",msa:"فصحى"};[...$("#langSel").options].forEach(o=>{if(sh[o.value])o.textContent=sh[o.value]})}
 $("#guideBtn").onclick=openGuide;$("#guideBtn").setAttribute("aria-label",L("كيف أستعمل مقيل؟","How to use Maqil"));$("#guideBtn").title=L("كيف أستعمل مقيل؟","How to use Maqil");
 $("#text").addEventListener("input",()=>{if($("#text").value.trim().length>=15)coachEv("idea")});
 if(TOUR()!=="done"&&!location.hash)setTimeout(coachOffer,900);

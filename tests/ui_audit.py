@@ -22,11 +22,18 @@ with sync_playwright() as p:
         tag=f'[{ui} {w}]'
         ov=pg.evaluate("document.documentElement.scrollWidth>innerWidth+1");log(tag+' no horizontal overflow',not ov)
         # المظهر
-        rclick(pg,'#themeBtn','theme');log(tag+' appearance menu opens',pg.locator('#appear').count()==1)
-        rclick(pg,'#appear [data-th=dark]','dark');log(tag+' dark mode applies',pg.evaluate("document.documentElement.dataset.theme")=='dark')
-        pg.mouse.click(w//2,h-40);pg.wait_for_timeout(400);log(tag+' menu closes on outside click',pg.locator('#appear').count()==0)
-        rclick(pg,'#themeBtn','theme');rclick(pg,'#appear [data-th=light]','light');pg.keyboard.press('Escape');pg.wait_for_timeout(300)
-        log(tag+' light restored + Esc closes',pg.evaluate("document.documentElement.dataset.theme")=='light' and pg.locator('#appear').count()==0)
+        if w>640:
+          rclick(pg,'#themeBtn','theme');log(tag+' appearance menu opens',pg.locator('#appear').count()==1)
+          rclick(pg,'#appear [data-th=dark]','dark');log(tag+' dark mode applies',pg.evaluate("document.documentElement.dataset.theme")=='dark')
+          pg.mouse.click(w//2,h-40);pg.wait_for_timeout(400);log(tag+' menu closes on outside click',pg.locator('#appear').count()==0)
+          rclick(pg,'#themeBtn','theme');rclick(pg,'#appear [data-th=light]','light');pg.keyboard.press('Escape');pg.wait_for_timeout(300)
+          log(tag+' light restored + Esc closes',pg.evaluate("document.documentElement.dataset.theme")=='light' and pg.locator('#appear').count()==0)
+        else:  # v0.16.1: على الجوال زر المظهر داخل الإعدادات
+          log(tag+' theme button hidden on mobile',not pg.locator('#themeBtn').is_visible())
+          rclick(pg,'#openSettings','settings');rclick(pg,'#themeSec [data-th=dark]','dark')
+          log(tag+' dark mode applies (settings)',pg.evaluate("document.documentElement.dataset.theme")=='dark')
+          rclick(pg,'#themeSec [data-th=light]','light');rclick(pg,'#closeSettings','close')
+          log(tag+' light restored (settings)',pg.evaluate("document.documentElement.dataset.theme")=='light' and not pg.evaluate("document.querySelector('#settings').open"))
         # السجل الجانبي
         before=pg.evaluate("document.body.className");rclick(pg,'#menuBtn','menu');after=pg.evaluate("document.body.className")
         log(tag+' sidebar toggles',before!=after,f'{before!r}->{after!r}');
